@@ -4,7 +4,14 @@ primaryColor = "#008573"
 backgroundColor = "#FBFBF9"
 secondaryBackgroundColor = "#F0F2EF"
 textColor = "#1D2A2E"
-font = "sans serif"
+borderColor = "#DDE2E0"
+baseRadius = "small"
+headingFontWeights = [700, 650, 650]
+headingFontSizes = ["2.1rem", "1.35rem", "1.1rem"]
+redColor = "#B3261E"
+orangeColor = "#A85F00"
+greenColor = "#0A7A3B"
+grayColor = "#5D6B70"
 
 [browser]
 gatherUsageStats = false

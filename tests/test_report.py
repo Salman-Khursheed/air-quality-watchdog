@@ -1,5 +1,6 @@
 from aqwatch.config import REPORTS
-from aqwatch.report import MARKS, README, evaluation_text, fill_readme, load, pct
+from aqwatch.report import MARKS, README, evaluation_text, fill_readme
+from aqwatch.results import load, pct
 
 
 def test_percentages_show_their_range():

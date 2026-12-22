@@ -1,65 +1,25 @@
 """Turn the numbers in reports/*.json into charts, reports/evaluation.md and the README table."""
 
-import json
-
 import numpy as np
 
 from aqwatch.charts import ACCENT, CONTEXT, INK, SECOND, plt, save
 from aqwatch.config import REPORTS, ROOT, load_settings
+from aqwatch.results import (
+    FAULTS,
+    METHODS,
+    NAMES,
+    auc,
+    caught_at_5,
+    load,
+    mean_auc,
+    pct,
+    summary_table,
+    table,
+)
 
 IMAGES = REPORTS / "images"
 README = ROOT / "README.md"
 MARKS = ("<!-- results start -->", "<!-- results end -->")
-NAMES = {"pm25": "PM2.5", "pm10": "PM10"}
-METHODS = {
-    "own_usual": "1. Own usual level for the hour and month",
-    "fixed_gap": "2. Fixed gap from the city median",
-    "adaptive": "3. Adaptive gap",
-    "scaled": "4. Adaptive gap, scaled (used)",
-    "scaled_distance": "5. The same with distance weights",
-    "boosted": "6. Gradient-boosted classifier",
-}
-FAULTS = {
-    "low_0.2_72h": "20% too low, 3 days",
-    "low_0.3_72h": "30% too low, 3 days",
-    "low_0.5_72h": "50% too low, 3 days",
-    "high_0.3_72h": "30% too high, 3 days",
-    "high_0.5_72h": "50% too high, 3 days",
-    "high_1_72h": "100% too high, 3 days",
-    "drift_0.5_336h": "Slow drift to 50% too low, 14 days",
-    "stuck_0_6h": "Stuck on one value, 6 hours",
-    "stuck_0_24h": "Stuck on one value, 24 hours",
-    "stuck_0_72h": "Stuck on one value, 3 days",
-    "spike_5_1h": "Spike to 5 times, 1 hour",
-    "spike_5_2h": "Spike to 5 times, 2 hours",
-    "silent_0_12h": "Silent, 12 hours",
-    "silent_0_48h": "Silent, 48 hours",
-}
-
-
-def load(name: str) -> dict:
-    return json.loads((REPORTS / f"{name}.json").read_text(encoding="utf-8"))
-
-
-def pct(x: dict | float, digits: int = 0) -> str:
-    """A share as a percentage, with its 95% range when it has one."""
-    if not isinstance(x, dict):
-        return f"{100 * x:.{digits}f}%"
-    a, b, c = (f"{100 * x[k]:.{digits}f}" for k in ("value", "low", "high"))
-    return f"{a}% ({b} to {c})"
-
-
-def auc(x: dict) -> str:
-    return f"{x['value']:.2f} ({x['low']:.2f} to {x['high']:.2f})"
-
-
-def table(head: list[str], rows: list[list[str]]) -> str:
-    lines = [head, ["---"] * len(head), *rows]
-    return "\n".join("| " + " | ".join(map(str, r)) + " |" for r in lines)
-
-
-def mean_auc(group: dict, method: str) -> float:
-    return float(np.mean([f[method]["auc"]["value"] for f in group["gap_faults"].values()]))
 
 
 # ---------------------------------------------------------------- charts
@@ -86,20 +46,14 @@ def draw_methods(validation: dict, metrics: dict) -> None:
     save(fig, IMAGES / "method_comparison.png")
 
 
-def _caught(group: dict, fault: str) -> dict:
-    if fault in group["gap_faults"]:
-        return group["gap_faults"][fault]["scaled"]["caught_5%"]
-    return group["rule_faults"][fault]["caught"]
-
-
-def draw_caught(metrics: dict) -> None:
+def drawcaught_at_5(metrics: dict) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(11, 5.4), sharey=True, layout="constrained")
     for ax, (p, name) in zip(axes, NAMES.items(), strict=True):
         for shift, group, color, label in (
             (-0.15, "seen_cities", ACCENT, "cities used in design"),
             (0.15, "unseen_cities", SECOND, "unseen cities"),
         ):
-            got = [_caught(metrics[p][group], f) for f in FAULTS]
+            got = [caught_at_5(metrics[p][group], f) for f in FAULTS]
             v, lo, hi = (100 * np.array([g[k] for g in got]) for k in ("value", "low", "high"))
             y = np.arange(len(FAULTS)) + shift
             ax.hlines(y, lo, hi, color=color, lw=2)
@@ -182,16 +136,6 @@ def city_table(metrics: dict) -> str:
         for c, v in sorted(metrics["pm25"]["by_city"].items())
     ]  # fmt: skip
     return table(["City", "Stations", "30% too low", "50% too low", "50% too high"], rows)
-
-
-def summary_table(metrics: dict) -> str:
-    """The short table for the README."""
-    a, b = (metrics["pm25"][g] for g in ("seen_cities", "unseen_cities"))
-    keys = ("low_0.2_72h", "low_0.3_72h", "low_0.5_72h", "high_0.5_72h", "drift_0.5_336h",
-            "stuck_0_6h", "spike_5_1h", "silent_0_12h")  # fmt: skip
-    rows = [[FAULTS[f], pct(_caught(a, f)), pct(_caught(b, f))] for f in keys]
-    return table(["Artificial fault added to 2026 PM2.5 data", "Caught", "Caught, unseen cities"],
-                 rows)  # fmt: skip
 
 
 def evaluation_text(metrics: dict, validation: dict, real: dict) -> str:
@@ -394,7 +338,7 @@ def fill_readme(text: str, metrics: dict) -> str:
 def write_reports() -> None:
     metrics, validation, real = load("metrics"), load("validation"), load("realworld")
     draw_methods(validation, metrics)
-    draw_caught(metrics)
+    drawcaught_at_5(metrics)
     draw_cities(metrics)
     (REPORTS / "evaluation.md").write_text(
         evaluation_text(metrics, validation, real), encoding="utf-8", newline="\n"

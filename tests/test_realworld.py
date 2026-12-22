@@ -2,7 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from aqwatch.realworld import city_average_effect, embassy_to_local_hour, flagged_hours
+from aqwatch.averages import city_average_effect, flagged_hours
+from aqwatch.realworld import embassy_to_local_hour
 
 
 def test_embassy_half_past_utc_becomes_a_whole_indian_hour():
