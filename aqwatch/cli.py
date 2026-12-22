@@ -3,17 +3,44 @@
 import argparse
 
 
+def evaluate(test: bool) -> None:
+    from aqwatch import evaluate as e
+
+    e.run_test() if test else e.run_validation()
+
+
+def explore() -> None:
+    from aqwatch.explore import explore as run
+
+    run()
+
+
 def main(argv: list[str] | None = None) -> None:
     from aqwatch import pipeline
 
-    commands = {
-        "download": (pipeline.download_all, "fetch the source files"),
-        "clean": (pipeline.clean_history, "make the cleaned hourly table"),
-        "check": (pipeline.check_facts, "compare the source files with the facts we rely on"),
-    }
     parser = argparse.ArgumentParser(prog="python -m aqwatch", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name, (_, text) in commands.items():
+    for name, text in {
+        "download": "fetch the source files",
+        "clean": "make the cleaned hourly table",
+        "check": "compare the source files with the facts we rely on",
+        "explore": "describe the data in reports/data_overview.md",
+    }.items():
         sub.add_parser(name, help=text)
+    e = sub.add_parser("evaluate", help="choose the method and limits on validation data")
+    e.add_argument("--test", action="store_true", help="score the test period, once")
     args = parser.parse_args(argv)
-    commands[args.command][0]()
+    if args.command == "evaluate":
+        evaluate(args.test)
+    else:
+        steps = {
+            "download": pipeline.download_all,
+            "clean": pipeline.clean_history,
+            "check": pipeline.check_facts,
+            "explore": explore,
+        }
+        steps[args.command]()
+
+
+if __name__ == "__main__":
+    main()
