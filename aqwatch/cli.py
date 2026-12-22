@@ -27,6 +27,12 @@ def report() -> None:
     write_reports()
 
 
+def example() -> None:
+    from aqwatch.example import write_example
+
+    write_example()
+
+
 def main(argv: list[str] | None = None) -> None:
     from aqwatch import pipeline
 
@@ -40,6 +46,7 @@ def main(argv: list[str] | None = None) -> None:
         "features": "write the features of every station since 2026",
         "detect": "find every alert since 2025",
         "report": "write reports/evaluation.md and its charts from the saved numbers",
+        "example": "write the worked example used in docs/METHOD.md",
         "review": "check alerts and estimates against the real world",
     }.items():
         sub.add_parser(name, help=text)
@@ -68,6 +75,7 @@ def main(argv: list[str] | None = None) -> None:
             "features": pipeline.write_features,
             "detect": pipeline.detect_history,
             "report": report,
+            "example": example,
             "review": review,
         }
         steps[args.command]()

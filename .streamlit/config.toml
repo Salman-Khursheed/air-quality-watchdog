@@ -15,3 +15,6 @@ grayColor = "#5D6B70"
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"

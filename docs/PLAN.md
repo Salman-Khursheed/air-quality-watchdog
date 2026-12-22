@@ -128,9 +128,9 @@ Every task ends the same way: run `ruff check .` and `pytest -q`, update `contex
 ### Phase 0: Set up
 
 #### Task 0. Context, public plan, repo
-- [ ] Write this plan and `context.md`.
-- [ ] Add `.gitignore`, `LICENSE`, `DATA_LICENSE.md`, `CITATION.cff` and `.env.example` with `XKDR_API_KEY=`.
-- [ ] Create the environment, pinned requirements, `config/settings.toml` and `aqwatch/config.py`.
+- [x] Write this plan and `context.md`.
+- [x] Add `.gitignore`, `LICENSE`, `DATA_LICENSE.md`, `CITATION.cff` and `.env.example` with `XKDR_API_KEY=`.
+- [x] Create the environment, pinned requirements, `config/settings.toml` and `aqwatch/config.py`.
 
 **Done when:** tests pass on a clean clone and `context.md` gives the next step.
 
@@ -138,16 +138,16 @@ Every task ends the same way: run `ruff check .` and `pytest -q`, update `contex
 
 #### Task 1. Download
 `download_file(url: str, dest: Path, expected_min_bytes: int) -> DownloadResult` with fields `path`, `etag`, `bytes`, `skipped`.
-- [ ] Stream to a temporary file and rename it only on success. Three tries with waits. Skip if the ETag hasn't changed.
-- [ ] Tests, with a fake server: a broken download leaves no final file; an unchanged ETag skips; a file that is too small raises an error.
+- [x] Stream to a temporary file and rename it only on success. Three tries with waits. Skip if the ETag hasn't changed.
+- [x] Tests, with a fake server: a broken download leaves no final file; an unchanged ETag skips; a file that is too small raises an error.
 
 #### Task 2. Clean
 `load_hourly(path, cities, start, end, pollutants) -> DataFrame` with columns `station_id, city, state, station_name, ts, pm25, pm10, ws, wd, rh`.
 `to_hourly(df_15min) -> DataFrame` averages an hour only if it has at least 3 of 4 readings.
-- [ ] Read only the needed columns and rows.
-- [ ] Fix the timezone as in 1.2.
-- [ ] Set invalid values to missing and record how many in `reports/data_quality.json`.
-- [ ] `check` command: compare every fact in 1.1 with the current files and print differences.
+- [x] Read only the needed columns and rows.
+- [x] Fix the timezone as in 1.2.
+- [x] Set invalid values to missing and record how many in `reports/data_quality.json`.
+- [x] `check` command: compare every fact in 1.1 with the current files and print differences.
 
 ```python
 def test_timezone_is_relabelled_not_shifted():
@@ -163,13 +163,13 @@ def test_invalid_values_become_missing():
 
 #### Task 3. Stations and distances
 `load_stations() -> DataFrame[station_id, lat, lon]`; `neighbour_weights(city_df) -> DataFrame` (square, zero diagonal).
-- [ ] Fetch coordinates once and commit `data/reference/stations.csv` with its source and date.
-- [ ] Reject coordinates outside India (lat 6 to 38, lon 68 to 98).
-- [ ] Tests: a known pair of points gives the right distance within 1%; a station is never its own neighbour; missing coordinates use the median weight.
+- [x] Fetch coordinates once and commit `data/reference/stations.csv` with its source and date.
+- [x] Reject coordinates outside India (lat 6 to 38, lon 68 to 98).
+- [x] Tests: a known pair of points gives the right distance within 1%; a station is never its own neighbour; missing coordinates use the median weight.
 
 #### Task 4. Explore
-- [ ] Make `reports/data_overview.md` with charts: stations per city, missing hours by year and city, the longest stuck runs, and one city-wide event across stations.
-- [ ] Write three plain findings, each backed by a number.
+- [x] Make `reports/data_overview.md` with charts: stations per city, missing hours by year and city, the longest stuck runs, and one city-wide event across stations.
+- [x] Write three plain findings, each backed by a number.
 
 ### Phase 2: Detector
 
@@ -192,20 +192,20 @@ def test_half_reading_is_strongly_negative():
 
 #### Task 6. Rules
 `check_offline`, `check_stuck`, `check_impossible`, `check_spike`. Each returns `DataFrame[station_id, start, end, code, evidence]`.
-- [ ] Tests for each: exactly at the limit triggers; one hour below doesn't. A missing hour breaks a stuck run. A spike shared by the whole city isn't a `SPIKE`.
+- [x] Tests for each: exactly at the limit triggers; one hour below doesn't. A missing hour breaks a stuck run. A spike shared by the whole city isn't a `SPIKE`.
 
 #### Task 7. Alerts
 `detect(readings, weights, settings) -> Alerts` with one row per episode: `station_id, code, status, start, end, severity, expected, actual`.
-- [ ] Join alerts of the same type less than 12 hours apart. Close one after 24 normal hours.
-- [ ] Freeze the normal gap while an alert is open. Add the 180-day comparison.
-- [ ] Test: a fault lasting 60 days is still open on day 60.
-- [ ] Test: a permanent real change, once confirmed by `accept_new_normal(station_id, date)` in settings, stops being flagged.
+- [x] Join alerts of the same type less than 12 hours apart. Close one after 24 normal hours.
+- [x] Freeze the normal gap while an alert is open. Add the 180-day comparison.
+- [x] Test: a fault lasting 60 days is still open on day 60.
+- [x] Test: a permanent real change, once confirmed by `accept_new_normal(station_id, date)` in settings, stops being flagged.
 
 #### Task 8. Explanations
 `explain(alert) -> str`. Example of the exact style:
 > "Read about 45 µg/m³ while its neighbours suggest about 92. This gap started on 3 Dec and is unusual for this station."
-- [ ] One template per problem type. `HIGH` always ends with "This could also be real pollution nearby."
-- [ ] Test every template for missing values and for words banned in the wording rules.
+- [x] One template per problem type. `HIGH` always ends with "This could also be real pollution nearby."
+- [x] Test every template for missing values and for words banned in the wording rules.
 
 ### Phase 3: Prove it works
 
@@ -221,7 +221,7 @@ def test_half_reading_is_strongly_negative():
 | Spike | 5 times for 1 to 2 hours |
 | Gone silent | 12, 48 hours |
 
-- [ ] Change real concentrations (µg/m³), not logs. Same seed, same result.
+- [x] Change real concentrations (µg/m³), not logs. Same seed, same result.
 
 #### Task 10. Evaluation
 **Time split:** build on 2023-01 to 2025-06, choose thresholds on 2025-07 to 2025-12, test on 2026.
@@ -235,22 +235,22 @@ Compare:
 5. The same with distance weights
 6. A gradient-boosted classifier on all windows' features, trained with artificial faults
 
-- [ ] Report AUC, share caught at 1% and 5% false alarms, and hours until detection. Break down by city, fault type and size, and give 95% ranges by resampling stations.
-- [ ] **Choice rule:** use the simplest method whose validation AUC is within 0.01 of the best. Record the choice.
-- [ ] Run the test set **once**, after everything is fixed. Save `reports/metrics.json`, charts and `reports/evaluation.md`.
-- [ ] State the main weakness: "clean" periods probably contain real, unlabelled faults, so the true false-alarm rate is uncertain.
-- [ ] If the results are poor, say so plainly and explain where the tool is still useful. Don't change the test.
+- [x] Report AUC, share caught at 1% and 5% false alarms, and hours until detection. Break down by city, fault type and size, and give 95% ranges by resampling stations.
+- [x] **Choice rule:** use the simplest method whose validation AUC is within 0.01 of the best. Record the choice.
+- [x] Run the test set **once**, after everything is fixed. Save `reports/metrics.json`, charts and `reports/evaluation.md`.
+- [x] State the main weakness: "clean" periods probably contain real, unlabelled faults, so the true false-alarm rate is uncertain.
+- [x] If the results are poor, say so plainly and explain where the tool is still useful. Don't change the test.
 
 #### Task 11. Checks against the real world
-- [ ] Take the 30 strongest real alerts of 2026. Plot each with its neighbours and record a verdict (clear fault / possible / looks real) with a reason, in `reports/real_alerts_review.csv`. Report the share honestly, as a single reviewer's judgement.
-- [ ] Compare the neighbour estimate with US Embassy monitors where dates overlap. Those timestamps are UTC at half past: add 5:30, then match to the nearest hour. Report correlation and average gap.
-- [ ] Work out how much a city's average PM2.5 changes when flagged stations are left out. Show the biggest cases.
+- [x] Take the 30 strongest real alerts of 2026. Plot each with its neighbours and record a verdict (clear fault / possible / looks real) with a reason, in `reports/real_alerts_review.csv`. Report the share honestly, as a single reviewer's judgement.
+- [x] Compare the neighbour estimate with US Embassy monitors where dates overlap. Those timestamps are UTC at half past: add 5:30, then match to the nearest hour. Report correlation and average gap.
+- [x] Work out how much a city's average PM2.5 changes when flagged stations are left out. Show the biggest cases.
 
 ### Phase 4: Web app
 
 #### Task 12. App data
 `build_app_data(...)` writes `stations.parquet`, `recent.parquet` (last 90 days), `alerts.parquet` and `status.json`. All files together stay under 40 MB.
-- [ ] `store.py` loads from the GitHub release, falls back to a small bundled sample if the download fails, and shows a visible notice when it does.
+- [x] `store.py` loads from the GitHub release, falls back to a small bundled sample if the download fails, and shows a visible notice when it does.
 
 #### Task 13. Pages
 1. **Overview:** India map coloured by status, counts, "data up to <date>", list of the most serious problems, city filter.
@@ -259,23 +259,23 @@ Compare:
 4. **Try it:** choose a station, add a fault with sliders (type, size, days) and watch the detector respond. This is the main demo.
 5. **About:** the problem, method, results read from `reports/metrics.json`, limits, data credits, author.
 
-- [ ] Design: clean and calm, one accent colour, readable on a phone. Statuses use icon **and** text as well as colour. Avoid default-looking layouts and filler text.
-- [ ] Cache data. First load under 10 seconds, page changes under 2 seconds, memory under 600 MB.
-- [ ] `tests/test_app.py` opens every page with Streamlit's `AppTest`, with no exceptions, including with empty data and with the release unavailable.
-- [ ] Look at every page yourself at 1280 px and 390 px wide. Fix anything cut off or unclear. Save screenshots to `docs/images/`.
+- [x] Design: clean and calm, one accent colour, readable on a phone. Statuses use icon **and** text as well as colour. Avoid default-looking layouts and filler text.
+- [x] Cache data. First load under 10 seconds, page changes under 2 seconds, memory under 600 MB.
+- [x] `tests/test_app.py` opens every page with Streamlit's `AppTest`, with no exceptions, including with empty data and with the release unavailable.
+- [x] Look at every page yourself at 1280 px and 390 px wide. Fix anything cut off or unclear. Save screenshots to `docs/images/`.
 
 ### Phase 5: Automate and deploy
 
 #### Task 14. Refresh job
 `refresh.yml` runs daily and by hand.
-- [ ] Stop early if the upstream ETag hasn't changed.
-- [ ] Join new hours to the stored last 210 days. If there's a gap between stored and new data, rebuild that part from the full history file.
-- [ ] Check the new files (row counts, dates, station count not down more than 30%) **before** replacing the old ones. On failure keep the old data and fail visibly.
-- [ ] Upload to a release named `app-data`, then commit `data/live/status.json`.
-- [ ] Give the job only `contents: write`. Tests: running twice gives the same result; a bad file never replaces a good one.
+- [x] Stop early if the upstream ETag hasn't changed.
+- [x] Join new hours to the stored last 210 days. If there's a gap between stored and new data, rebuild that part from the full history file.
+- [x] Check the new files (row counts, dates, station count not down more than 30%) **before** replacing the old ones. On failure keep the old data and fail visibly.
+- [x] Upload to a release named `app-data`, then commit `data/live/status.json`.
+- [x] Give the job only `contents: write`. Tests: running twice gives the same result; a bad file never replaces a good one.
 
 #### Task 15. Continuous tests
-- [ ] `tests.yml` runs ruff and pytest on each push, on Ubuntu and Windows.
+- [x] `tests.yml` runs ruff and pytest on each push, on Ubuntu and Windows.
 
 #### Task 16. Publish
 - [ ] Create the public repo `air-quality-watchdog`, push, and check that the git history holds no secrets.
@@ -286,10 +286,10 @@ Compare:
 ### Phase 6: Make it presentable
 
 #### Task 17. Documents
-- [ ] `README.md`: one-sentence summary, live link, screenshot, the problem, how it works (diagram), results table built from `reports/`, how to run it, limits, credits.
-- [ ] `docs/METHOD.md`: the full method with a worked example using real numbers.
-- [ ] `docs/HOW_TO_EXPLAIN.md`: a 30-second version, a 2-minute version, and clear answers to 12 likely questions, such as "How do you know it's a fault and not real pollution?" and "Why not deep learning?"
-- [ ] `docs/DEPLOY.md`: deploy, refresh, roll back, and fix common failures.
+- [x] `README.md`: one-sentence summary, live link, screenshot, the problem, how it works (diagram), results table built from `reports/`, how to run it, limits, credits.
+- [x] `docs/METHOD.md`: the full method with a worked example using real numbers.
+- [x] `docs/HOW_TO_EXPLAIN.md`: a 30-second version, a 2-minute version, and clear answers to 12 likely questions, such as "How do you know it's a fault and not real pollution?" and "Why not deep learning?"
+- [x] `docs/DEPLOY.md`: deploy, refresh, roll back, and fix common failures.
 
 #### Task 18. Final check
 - [ ] Clone into a new folder and follow the README exactly. Fix anything that doesn't work.
