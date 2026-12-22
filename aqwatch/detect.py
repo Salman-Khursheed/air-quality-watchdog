@@ -281,6 +281,11 @@ def _gap_tracks(wide, weights, pollutant, settings, prior, cutoff) -> pd.DataFra
             seeds = _seeds(prior, s, pollutant, kind, index, cutoff)
             for track in getattr(one, kind)(column[a], column[b], column["scale"], seeds, row):
                 last = index.get_loc(track["end"])
+                if not track["open"]:  # a finished alert is described by its worst three days
+                    first = max(0, index.searchsorted(track["opened"]))
+                    change = np.abs(column[a][first : last + 1] - track["normal"])
+                    if not np.isnan(change).all():
+                        last = first + int(np.nanargmax(change))
                 part = slice(max(0, last - WINDOW + 1), last + 1)
                 usual = np.expm1(gaps["neighbours"][s].iloc[part] + track["normal"])
                 seen = wide[s].iloc[part].where(usual.notna())
@@ -354,8 +359,9 @@ def _join(table: pd.DataFrame, hours: int) -> pd.DataFrame:
             and all(last[k] == r[k] for k in keys)
             and (r["start"] - last["end"]) / HOUR - 1 < hours
         ):
-            if r["end"] >= last["end"]:
-                last |= {k: r[k] for k in ("end", "expected", "actual", "evidence")}
+            if r["open"] or (r["severity"] >= last["severity"] and not last["open"]):
+                last |= {k: r[k] for k in ("expected", "actual", "evidence")}
+            last["end"] = max(last["end"], r["end"])
             last["open"] |= r["open"]
             last["severity"] = max(last["severity"], r["severity"])
             last["status"] = FAULTY if FAULTY in (last["status"], r["status"]) else last["status"]

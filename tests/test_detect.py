@@ -180,3 +180,10 @@ def test_open_alert_shows_its_present_level_and_closed_one_its_worst(settings):
     wide.iloc[-10 * 24 :, 0] /= 0.79
     after = pm25(run(wide, settings), "LOW")
     assert after.open.tolist() == [False] and after.status.tolist() == ["PROBABLY FAULTY"]
+
+
+def test_closed_alert_reports_its_worst_readings_not_its_last(settings):
+    wide = make_city(days=120)
+    wide.iloc[60 * 24 : 75 * 24, 0] *= 0.4
+    a = pm25(run(wide, settings), "LOW").iloc[0]
+    assert not a.open and a.actual / a.expected == pytest.approx(0.4, abs=0.08)
