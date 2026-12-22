@@ -1,0 +1,79 @@
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # every day at 08:47 in India
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Run even if the source has not changed
+        type: boolean
+        default: false
+      from_history:
+        description: Start again from the full history (slower)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APP: data/processed/app
+      FORCE: ${{ inputs.force && '--force' || '' }}
+      FROM_HISTORY: ${{ inputs.from_history && '--from-history' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt
+
+      - name: Get the files in use
+        run: |
+          mkdir -p "$APP"
+          if gh release view app-data > /dev/null 2>&1; then
+            gh release download app-data --dir "$APP" --pattern "*.parquet" --pattern status.json
+          else
+            echo "There is no release yet, so everything is built from the full history."
+          fi
+
+      - name: Keep a copy to go back to
+        uses: actions/upload-artifact@v7
+        with:
+          name: files-before-this-run
+          path: data/processed/app
+          if-no-files-found: ignore
+          retention-days: 30
+
+      # Stops with an error, before anything is uploaded, if the new files fail a check.
+      - name: Refresh
+        run: python -m aqwatch refresh $FORCE $FROM_HISTORY
+
+      - name: Publish
+        run: |
+          if git diff --quiet -- data/live/status.json; then
+            echo "Nothing new to publish."
+            exit 0
+          fi
+          gh release view app-data > /dev/null 2>&1 || gh release create app-data \
+            --latest=false --title "App data" \
+            --notes "Files the web app reads, replaced by each refresh. Licence and sources: DATA_LICENSE.md"
+          gh release upload app-data "$APP"/*.parquet --clobber
+          gh release upload app-data "$APP"/status.json --clobber # last, once the rest is there
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git add data/live/status.json
+          git commit -m "refresh data"
+          git pull --rebase
+          git push

@@ -63,7 +63,7 @@ if len(effect):
     ui.line(f, effect["kept"], "Without flagged stations", ui.ACCENT)
     ui.show(f, f"Average {name} in {city} with and without flagged stations")
     st.caption(
-        f"{name} in µg/m³. Leaves out stations that were probably faulty for half of a day or more. "
+        f"{name} in µg/m³. Leaves out stations that were probably faulty for half the day or more. "
         "High readings stay in, because they may be real, so this mostly raises the average."
     )
 
