@@ -40,6 +40,7 @@ offline_hours = 12
 stuck_hours = 6
 impossible_hours = 3
 pm_ratio = 1.10                # PM2.5 may exceed PM10 by at most this factor
+smoke_share = 0.5               # out of range is believable when neighbours pass this share of the limit
 spike_max_hours = 2
 spike_ratio = 3.0              # times the expected reading and the station's own recent level
 spike_min_difference = 50.0    # µg/m³
@@ -65,3 +66,22 @@ max_total_mb = 40
 # [[accepted_changes]]
 # station_id = "site_0000"
 # date = "2026-05-01"
+
+# Limits chosen on validation data by `python -m aqwatch evaluate`. Not set by hand.
+
+[thresholds.pm25]
+low_check = 2.107     # 5% false alarms
+low_faulty = 3.810    # 1% false alarms
+high_check = 1.853    # 5% false alarms
+high_strong = 3.153   # 1% false alarms
+long_low = 3.586      # 1% false alarms, 30 days against 180 days
+long_high = 3.459     # 1% false alarms, 30 days against 180 days
+
+[thresholds.pm10]
+low_check = 2.010     # 5% false alarms
+low_faulty = 3.351    # 1% false alarms
+high_check = 1.952    # 5% false alarms
+high_strong = 3.397   # 1% false alarms
+long_low = 3.334      # 1% false alarms, 30 days against 180 days
+long_high = 2.905     # 1% false alarms, 30 days against 180 days
+# end of limits

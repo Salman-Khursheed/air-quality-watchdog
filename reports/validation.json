@@ -1,0 +1,2192 @@
+{
+  "command": "python -m aqwatch evaluate",
+  "made_on": "2026-12-22",
+  "rule": "simplest method whose mean validation AUC for PM2.5 is within 0.01 of the best",
+  "simplest_within_margin": "adaptive",
+  "detector_method": "scaled",
+  "reason": "Ties with the simplest method on AUC and catches more faults at the 1% and 5% false-alarm limits that the detector works at.",
+  "length_check": {
+    "scaled": {
+      "24h": 0.6627,
+      "72h": 0.8884,
+      "168h": 0.8649,
+      "336h": 0.8065
+    },
+    "boosted, trained on the test lengths": {
+      "24h": 0.692,
+      "72h": 0.933,
+      "168h": 0.814,
+      "336h": 0.7569
+    },
+    "boosted, trained on random lengths": {
+      "24h": 0.8903,
+      "72h": 0.8842,
+      "168h": 0.8779,
+      "336h": 0.8386
+    }
+  },
+  "pm25": {
+    "samples": 10159,
+    "stations": 168,
+    "gap_faults": {
+      "low_0.2_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.6331,
+            "low": 0.6261,
+            "high": 0.6404
+          },
+          "caught_5%": {
+            "value": 0.0858,
+            "low": 0.0723,
+            "high": 0.1034
+          },
+          "caught_1%": {
+            "value": 0.02,
+            "low": 0.0137,
+            "high": 0.0275
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.6859,
+            "low": 0.6721,
+            "high": 0.6997
+          },
+          "caught_5%": {
+            "value": 0.1,
+            "low": 0.0797,
+            "high": 0.1257
+          },
+          "caught_1%": {
+            "value": 0.015,
+            "low": 0.0068,
+            "high": 0.0263
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.7812,
+            "low": 0.7643,
+            "high": 0.7942
+          },
+          "caught_5%": {
+            "value": 0.1697,
+            "low": 0.1563,
+            "high": 0.1883
+          },
+          "caught_1%": {
+            "value": 0.0236,
+            "low": 0.0178,
+            "high": 0.0303
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.7917,
+            "low": 0.7748,
+            "high": 0.8039
+          },
+          "caught_5%": {
+            "value": 0.275,
+            "low": 0.2466,
+            "high": 0.306
+          },
+          "caught_1%": {
+            "value": 0.0551,
+            "low": 0.0462,
+            "high": 0.0667
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.7886,
+            "low": 0.7721,
+            "high": 0.802
+          },
+          "caught_5%": {
+            "value": 0.2863,
+            "low": 0.2533,
+            "high": 0.3193
+          },
+          "caught_1%": {
+            "value": 0.0611,
+            "low": 0.0509,
+            "high": 0.0726
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.7632,
+            "low": 0.745,
+            "high": 0.7777
+          },
+          "caught_5%": {
+            "value": 0.1935,
+            "low": 0.1773,
+            "high": 0.2109
+          },
+          "caught_1%": {
+            "value": 0.0471,
+            "low": 0.0375,
+            "high": 0.058
+          }
+        }
+      },
+      "low_0.3_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.705,
+            "low": 0.6948,
+            "high": 0.7142
+          },
+          "caught_5%": {
+            "value": 0.1182,
+            "low": 0.1023,
+            "high": 0.1376
+          },
+          "caught_1%": {
+            "value": 0.0267,
+            "low": 0.0201,
+            "high": 0.0342
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.7753,
+            "low": 0.7574,
+            "high": 0.7927
+          },
+          "caught_5%": {
+            "value": 0.158,
+            "low": 0.1293,
+            "high": 0.1884
+          },
+          "caught_1%": {
+            "value": 0.0213,
+            "low": 0.0117,
+            "high": 0.0345
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.8751,
+            "low": 0.8589,
+            "high": 0.8881
+          },
+          "caught_5%": {
+            "value": 0.3849,
+            "low": 0.3691,
+            "high": 0.4024
+          },
+          "caught_1%": {
+            "value": 0.0464,
+            "low": 0.038,
+            "high": 0.0568
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.877,
+            "low": 0.8616,
+            "high": 0.8888
+          },
+          "caught_5%": {
+            "value": 0.4956,
+            "low": 0.4482,
+            "high": 0.5363
+          },
+          "caught_1%": {
+            "value": 0.1619,
+            "low": 0.1366,
+            "high": 0.1936
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.8731,
+            "low": 0.8579,
+            "high": 0.8851
+          },
+          "caught_5%": {
+            "value": 0.4954,
+            "low": 0.4464,
+            "high": 0.539
+          },
+          "caught_1%": {
+            "value": 0.1801,
+            "low": 0.1477,
+            "high": 0.2122
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.8662,
+            "low": 0.8494,
+            "high": 0.8789
+          },
+          "caught_5%": {
+            "value": 0.4014,
+            "low": 0.3671,
+            "high": 0.4345
+          },
+          "caught_1%": {
+            "value": 0.1393,
+            "low": 0.1131,
+            "high": 0.1666
+          }
+        }
+      },
+      "low_0.5_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.8437,
+            "low": 0.8305,
+            "high": 0.8553
+          },
+          "caught_5%": {
+            "value": 0.274,
+            "low": 0.2488,
+            "high": 0.3044
+          },
+          "caught_1%": {
+            "value": 0.0596,
+            "low": 0.0497,
+            "high": 0.0724
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.913,
+            "low": 0.8967,
+            "high": 0.9276
+          },
+          "caught_5%": {
+            "value": 0.4942,
+            "low": 0.4473,
+            "high": 0.5358
+          },
+          "caught_1%": {
+            "value": 0.0598,
+            "low": 0.0448,
+            "high": 0.0792
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.9677,
+            "low": 0.9585,
+            "high": 0.9749
+          },
+          "caught_5%": {
+            "value": 0.9151,
+            "low": 0.9009,
+            "high": 0.9284
+          },
+          "caught_1%": {
+            "value": 0.3182,
+            "low": 0.3029,
+            "high": 0.3354
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.9607,
+            "low": 0.9517,
+            "high": 0.9678
+          },
+          "caught_5%": {
+            "value": 0.8221,
+            "low": 0.787,
+            "high": 0.8547
+          },
+          "caught_1%": {
+            "value": 0.5228,
+            "low": 0.4676,
+            "high": 0.5745
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.9588,
+            "low": 0.9505,
+            "high": 0.966
+          },
+          "caught_5%": {
+            "value": 0.8171,
+            "low": 0.7829,
+            "high": 0.8485
+          },
+          "caught_1%": {
+            "value": 0.5106,
+            "low": 0.4523,
+            "high": 0.5614
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.9592,
+            "low": 0.9508,
+            "high": 0.9657
+          },
+          "caught_5%": {
+            "value": 0.7684,
+            "low": 0.7352,
+            "high": 0.7976
+          },
+          "caught_1%": {
+            "value": 0.4218,
+            "low": 0.372,
+            "high": 0.4703
+          }
+        }
+      },
+      "high_0.3_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.6555,
+            "low": 0.6475,
+            "high": 0.6634
+          },
+          "caught_5%": {
+            "value": 0.137,
+            "low": 0.1154,
+            "high": 0.1573
+          },
+          "caught_1%": {
+            "value": 0.0282,
+            "low": 0.0189,
+            "high": 0.0409
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.7143,
+            "low": 0.6988,
+            "high": 0.7292
+          },
+          "caught_5%": {
+            "value": 0.1628,
+            "low": 0.1337,
+            "high": 0.2003
+          },
+          "caught_1%": {
+            "value": 0.0521,
+            "low": 0.0363,
+            "high": 0.0713
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.8145,
+            "low": 0.7973,
+            "high": 0.8279
+          },
+          "caught_5%": {
+            "value": 0.2517,
+            "low": 0.2353,
+            "high": 0.27
+          },
+          "caught_1%": {
+            "value": 0.0326,
+            "low": 0.0251,
+            "high": 0.041
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.8225,
+            "low": 0.8053,
+            "high": 0.8345
+          },
+          "caught_5%": {
+            "value": 0.3959,
+            "low": 0.3561,
+            "high": 0.433
+          },
+          "caught_1%": {
+            "value": 0.1346,
+            "low": 0.112,
+            "high": 0.1566
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.818,
+            "low": 0.8018,
+            "high": 0.8305
+          },
+          "caught_5%": {
+            "value": 0.3909,
+            "low": 0.3491,
+            "high": 0.43
+          },
+          "caught_1%": {
+            "value": 0.1302,
+            "low": 0.1059,
+            "high": 0.1549
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.8155,
+            "low": 0.7982,
+            "high": 0.8294
+          },
+          "caught_5%": {
+            "value": 0.3389,
+            "low": 0.3103,
+            "high": 0.3698
+          },
+          "caught_1%": {
+            "value": 0.0989,
+            "low": 0.084,
+            "high": 0.1163
+          }
+        }
+      },
+      "high_0.5_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.73,
+            "low": 0.7189,
+            "high": 0.7399
+          },
+          "caught_5%": {
+            "value": 0.2241,
+            "low": 0.1995,
+            "high": 0.2481
+          },
+          "caught_1%": {
+            "value": 0.0537,
+            "low": 0.0409,
+            "high": 0.0686
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.8028,
+            "low": 0.7844,
+            "high": 0.8205
+          },
+          "caught_5%": {
+            "value": 0.3089,
+            "low": 0.2709,
+            "high": 0.3583
+          },
+          "caught_1%": {
+            "value": 0.0998,
+            "low": 0.0784,
+            "high": 0.1295
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.8987,
+            "low": 0.8834,
+            "high": 0.9109
+          },
+          "caught_5%": {
+            "value": 0.5805,
+            "low": 0.5632,
+            "high": 0.5958
+          },
+          "caught_1%": {
+            "value": 0.0651,
+            "low": 0.0536,
+            "high": 0.078
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.8998,
+            "low": 0.8847,
+            "high": 0.9095
+          },
+          "caught_5%": {
+            "value": 0.6163,
+            "low": 0.5711,
+            "high": 0.6543
+          },
+          "caught_1%": {
+            "value": 0.3164,
+            "low": 0.2717,
+            "high": 0.361
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.8947,
+            "low": 0.8807,
+            "high": 0.9058
+          },
+          "caught_5%": {
+            "value": 0.6006,
+            "low": 0.5534,
+            "high": 0.6413
+          },
+          "caught_1%": {
+            "value": 0.3071,
+            "low": 0.2595,
+            "high": 0.3536
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.9023,
+            "low": 0.8878,
+            "high": 0.9131
+          },
+          "caught_5%": {
+            "value": 0.5743,
+            "low": 0.5348,
+            "high": 0.611
+          },
+          "caught_1%": {
+            "value": 0.2525,
+            "low": 0.2164,
+            "high": 0.2888
+          }
+        }
+      },
+      "high_1_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.8454,
+            "low": 0.8321,
+            "high": 0.857
+          },
+          "caught_5%": {
+            "value": 0.4748,
+            "low": 0.4471,
+            "high": 0.5033
+          },
+          "caught_1%": {
+            "value": 0.1584,
+            "low": 0.1374,
+            "high": 0.1793
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.9132,
+            "low": 0.8962,
+            "high": 0.9279
+          },
+          "caught_5%": {
+            "value": 0.6848,
+            "low": 0.6445,
+            "high": 0.7244
+          },
+          "caught_1%": {
+            "value": 0.3576,
+            "low": 0.3154,
+            "high": 0.4048
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.9681,
+            "low": 0.959,
+            "high": 0.9755
+          },
+          "caught_5%": {
+            "value": 0.9182,
+            "low": 0.905,
+            "high": 0.9284
+          },
+          "caught_1%": {
+            "value": 0.432,
+            "low": 0.4167,
+            "high": 0.4452
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.9652,
+            "low": 0.9573,
+            "high": 0.9715
+          },
+          "caught_5%": {
+            "value": 0.8647,
+            "low": 0.8354,
+            "high": 0.8914
+          },
+          "caught_1%": {
+            "value": 0.6342,
+            "low": 0.5784,
+            "high": 0.6793
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.962,
+            "low": 0.9541,
+            "high": 0.969
+          },
+          "caught_5%": {
+            "value": 0.8448,
+            "low": 0.8137,
+            "high": 0.8711
+          },
+          "caught_1%": {
+            "value": 0.6016,
+            "low": 0.5473,
+            "high": 0.6487
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.9669,
+            "low": 0.9596,
+            "high": 0.9722
+          },
+          "caught_5%": {
+            "value": 0.8428,
+            "low": 0.8142,
+            "high": 0.8633
+          },
+          "caught_1%": {
+            "value": 0.6094,
+            "low": 0.5711,
+            "high": 0.645
+          }
+        }
+      },
+      "drift_0.5_336h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.8097,
+            "low": 0.7967,
+            "high": 0.8212
+          },
+          "caught_5%": {
+            "value": 0.2196,
+            "low": 0.1977,
+            "high": 0.2488
+          },
+          "caught_1%": {
+            "value": 0.0478,
+            "low": 0.0386,
+            "high": 0.0595
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.8838,
+            "low": 0.8659,
+            "high": 0.9001
+          },
+          "caught_5%": {
+            "value": 0.3637,
+            "low": 0.3209,
+            "high": 0.4069
+          },
+          "caught_1%": {
+            "value": 0.0454,
+            "low": 0.0328,
+            "high": 0.0619
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.933,
+            "low": 0.9205,
+            "high": 0.9433
+          },
+          "caught_5%": {
+            "value": 0.7272,
+            "low": 0.7081,
+            "high": 0.7449
+          },
+          "caught_1%": {
+            "value": 0.1161,
+            "low": 0.1037,
+            "high": 0.1341
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.928,
+            "low": 0.9154,
+            "high": 0.9376
+          },
+          "caught_5%": {
+            "value": 0.6834,
+            "low": 0.6416,
+            "high": 0.7254
+          },
+          "caught_1%": {
+            "value": 0.3488,
+            "low": 0.2977,
+            "high": 0.3991
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.9249,
+            "low": 0.9122,
+            "high": 0.9344
+          },
+          "caught_5%": {
+            "value": 0.6719,
+            "low": 0.6298,
+            "high": 0.7115
+          },
+          "caught_1%": {
+            "value": 0.3561,
+            "low": 0.3025,
+            "high": 0.4066
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.9422,
+            "low": 0.9317,
+            "high": 0.9505
+          },
+          "caught_5%": {
+            "value": 0.6871,
+            "low": 0.6517,
+            "high": 0.7162
+          },
+          "caught_1%": {
+            "value": 0.3542,
+            "low": 0.3079,
+            "high": 0.396
+          }
+        }
+      }
+    },
+    "false_alarms": {
+      "own_usual": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0403,
+            "high": 0.0622
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0374,
+            "high": 0.0651
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0059,
+            "high": 0.0156
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.0039,
+            "high": 0.0182
+          }
+        }
+      },
+      "fixed_gap": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0362,
+            "high": 0.0686
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0346,
+            "high": 0.0688
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0036,
+            "high": 0.0186
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.0056,
+            "high": 0.0155
+          }
+        }
+      },
+      "adaptive": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0415,
+            "high": 0.0602
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0402,
+            "high": 0.0611
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0066,
+            "high": 0.0145
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.006,
+            "high": 0.0154
+          }
+        }
+      },
+      "scaled": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0432,
+            "high": 0.0583
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0435,
+            "high": 0.0575
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0071,
+            "high": 0.0142
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.0069,
+            "high": 0.0142
+          }
+        }
+      },
+      "scaled_distance": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0431,
+            "high": 0.0577
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0436,
+            "high": 0.0577
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.007,
+            "high": 0.0138
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.007,
+            "high": 0.0137
+          }
+        }
+      },
+      "boosted": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0439,
+            "high": 0.0584
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.044,
+            "high": 0.0584
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0079,
+            "high": 0.0129
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.0071,
+            "high": 0.0137
+          }
+        }
+      }
+    },
+    "rule_faults": {
+      "stuck_0_6h": {
+        "caught": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "false_alarms": {
+          "value": 0.0025,
+          "low": 0.0008,
+          "high": 0.0051
+        }
+      },
+      "stuck_0_24h": {
+        "caught": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "false_alarms": {
+          "value": 0.0043,
+          "low": 0.0023,
+          "high": 0.007
+        }
+      },
+      "stuck_0_72h": {
+        "caught": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "false_alarms": {
+          "value": 0.009,
+          "low": 0.0056,
+          "high": 0.0135
+        }
+      },
+      "spike_5_1h": {
+        "caught": {
+          "value": 0.7545,
+          "low": 0.7324,
+          "high": 0.7733
+        },
+        "false_alarms": {
+          "value": 0.0018,
+          "low": 0.0005,
+          "high": 0.003
+        }
+      },
+      "spike_5_2h": {
+        "caught": {
+          "value": 0.809,
+          "low": 0.7862,
+          "high": 0.8264
+        },
+        "false_alarms": {
+          "value": 0.0043,
+          "low": 0.0022,
+          "high": 0.0065
+        }
+      },
+      "silent_0_12h": {
+        "caught": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "false_alarms": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "silent_0_48h": {
+        "caught": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "false_alarms": {
+          "value": 0.004,
+          "low": 0.0024,
+          "high": 0.0058
+        }
+      }
+    },
+    "limits": {
+      "5%": {
+        "own_usual": {
+          "low": 0.9589492082595825,
+          "high": 0.6690452694892883
+        },
+        "fixed_gap": {
+          "low": 0.6670560836791992,
+          "high": 0.5309280157089233
+        },
+        "adaptive": {
+          "low": 0.39213430881500244,
+          "high": 0.3612101078033447
+        },
+        "scaled": {
+          "low": 2.10713791847229,
+          "high": 1.852972149848938
+        },
+        "scaled_distance": {
+          "low": 2.0662214756011963,
+          "high": 1.8776888847351074
+        },
+        "boosted": {
+          "low": 1.7193229040086138,
+          "high": 1.4529621665740495
+        }
+      },
+      "1%": {
+        "own_usual": {
+          "low": 1.5245692729949951,
+          "high": 1.0503979921340942
+        },
+        "fixed_gap": {
+          "low": 1.23639976978302,
+          "high": 0.7782896161079407
+        },
+        "adaptive": {
+          "low": 0.7391250133514404,
+          "high": 0.7033270001411438
+        },
+        "scaled": {
+          "low": 3.8100717067718506,
+          "high": 3.1533448696136475
+        },
+        "scaled_distance": {
+          "low": 3.7477171421051025,
+          "high": 3.250474214553833
+        },
+        "boosted": {
+          "low": 3.059175092108211,
+          "high": 2.84558159004275
+        }
+      }
+    },
+    "long_limits_1%": {
+      "low": 3.585691452026367,
+      "high": 3.4592862129211426
+    },
+    "mean_auc": {
+      "own_usual": 0.7461,
+      "fixed_gap": 0.8126,
+      "adaptive": 0.8912,
+      "scaled": 0.8921,
+      "scaled_distance": 0.8886,
+      "boosted": 0.8879
+    },
+    "windows": {
+      "scaled_24": {
+        "low_0.3_24h": 0.8571,
+        "low_0.3_72h": 0.8438,
+        "low_0.3_168h": 0.8137,
+        "high_0.5_24h": 0.8834,
+        "high_0.5_72h": 0.8718,
+        "high_0.5_168h": 0.8453,
+        "mean": 0.8525
+      },
+      "scaled_72": {
+        "low_0.3_24h": 0.6571,
+        "low_0.3_72h": 0.877,
+        "low_0.3_168h": 0.8517,
+        "high_0.5_24h": 0.6683,
+        "high_0.5_72h": 0.8998,
+        "high_0.5_168h": 0.878,
+        "mean": 0.8053
+      },
+      "scaled_168": {
+        "low_0.3_24h": 0.5685,
+        "low_0.3_72h": 0.7247,
+        "low_0.3_168h": 0.8825,
+        "high_0.5_24h": 0.5722,
+        "high_0.5_72h": 0.7424,
+        "high_0.5_168h": 0.9053,
+        "mean": 0.7326
+      },
+      "scaled_largest": {
+        "low_0.3_24h": 0.7688,
+        "low_0.3_72h": 0.8336,
+        "low_0.3_168h": 0.8581,
+        "high_0.5_24h": 0.8003,
+        "high_0.5_72h": 0.8598,
+        "high_0.5_168h": 0.8877,
+        "mean": 0.8347
+      }
+    }
+  },
+  "pm10": {
+    "samples": 10100,
+    "stations": 168,
+    "gap_faults": {
+      "low_0.2_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.6501,
+            "low": 0.642,
+            "high": 0.6582
+          },
+          "caught_5%": {
+            "value": 0.0966,
+            "low": 0.0828,
+            "high": 0.1144
+          },
+          "caught_1%": {
+            "value": 0.0265,
+            "low": 0.0213,
+            "high": 0.033
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.7155,
+            "low": 0.697,
+            "high": 0.732
+          },
+          "caught_5%": {
+            "value": 0.1209,
+            "low": 0.0939,
+            "high": 0.1517
+          },
+          "caught_1%": {
+            "value": 0.0253,
+            "low": 0.0153,
+            "high": 0.0376
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.8134,
+            "low": 0.7973,
+            "high": 0.8284
+          },
+          "caught_5%": {
+            "value": 0.2478,
+            "low": 0.2306,
+            "high": 0.2674
+          },
+          "caught_1%": {
+            "value": 0.0406,
+            "low": 0.0334,
+            "high": 0.0494
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.8208,
+            "low": 0.8041,
+            "high": 0.8355
+          },
+          "caught_5%": {
+            "value": 0.3833,
+            "low": 0.3431,
+            "high": 0.4221
+          },
+          "caught_1%": {
+            "value": 0.1292,
+            "low": 0.1004,
+            "high": 0.153
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.8162,
+            "low": 0.7987,
+            "high": 0.8314
+          },
+          "caught_5%": {
+            "value": 0.3911,
+            "low": 0.3473,
+            "high": 0.4288
+          },
+          "caught_1%": {
+            "value": 0.1216,
+            "low": 0.094,
+            "high": 0.1472
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.7951,
+            "low": 0.7737,
+            "high": 0.812
+          },
+          "caught_5%": {
+            "value": 0.265,
+            "low": 0.24,
+            "high": 0.289
+          },
+          "caught_1%": {
+            "value": 0.0662,
+            "low": 0.0531,
+            "high": 0.0795
+          }
+        }
+      },
+      "low_0.3_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.7289,
+            "low": 0.7175,
+            "high": 0.7396
+          },
+          "caught_5%": {
+            "value": 0.1413,
+            "low": 0.1232,
+            "high": 0.1633
+          },
+          "caught_1%": {
+            "value": 0.0401,
+            "low": 0.033,
+            "high": 0.0486
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.8099,
+            "low": 0.7882,
+            "high": 0.8279
+          },
+          "caught_5%": {
+            "value": 0.2152,
+            "low": 0.1762,
+            "high": 0.2574
+          },
+          "caught_1%": {
+            "value": 0.0445,
+            "low": 0.0294,
+            "high": 0.0613
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.9063,
+            "low": 0.8926,
+            "high": 0.9183
+          },
+          "caught_5%": {
+            "value": 0.5877,
+            "low": 0.5709,
+            "high": 0.6027
+          },
+          "caught_1%": {
+            "value": 0.1015,
+            "low": 0.0901,
+            "high": 0.1146
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.904,
+            "low": 0.8908,
+            "high": 0.9149
+          },
+          "caught_5%": {
+            "value": 0.6097,
+            "low": 0.5644,
+            "high": 0.6556
+          },
+          "caught_1%": {
+            "value": 0.313,
+            "low": 0.2633,
+            "high": 0.3572
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.8983,
+            "low": 0.8842,
+            "high": 0.9093
+          },
+          "caught_5%": {
+            "value": 0.6071,
+            "low": 0.5596,
+            "high": 0.6488
+          },
+          "caught_1%": {
+            "value": 0.3039,
+            "low": 0.2524,
+            "high": 0.3472
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.8923,
+            "low": 0.8754,
+            "high": 0.9055
+          },
+          "caught_5%": {
+            "value": 0.5197,
+            "low": 0.4812,
+            "high": 0.5561
+          },
+          "caught_1%": {
+            "value": 0.1952,
+            "low": 0.1563,
+            "high": 0.2304
+          }
+        }
+      },
+      "low_0.5_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.872,
+            "low": 0.8589,
+            "high": 0.8827
+          },
+          "caught_5%": {
+            "value": 0.3439,
+            "low": 0.3164,
+            "high": 0.3742
+          },
+          "caught_1%": {
+            "value": 0.1082,
+            "low": 0.0931,
+            "high": 0.1266
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.9385,
+            "low": 0.9238,
+            "high": 0.9502
+          },
+          "caught_5%": {
+            "value": 0.7104,
+            "low": 0.6716,
+            "high": 0.7526
+          },
+          "caught_1%": {
+            "value": 0.1646,
+            "low": 0.1323,
+            "high": 0.1999
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.9843,
+            "low": 0.979,
+            "high": 0.9881
+          },
+          "caught_5%": {
+            "value": 0.9601,
+            "low": 0.9509,
+            "high": 0.9678
+          },
+          "caught_1%": {
+            "value": 0.7648,
+            "low": 0.7442,
+            "high": 0.7831
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.9779,
+            "low": 0.9719,
+            "high": 0.9824
+          },
+          "caught_5%": {
+            "value": 0.8973,
+            "low": 0.8695,
+            "high": 0.9191
+          },
+          "caught_1%": {
+            "value": 0.7108,
+            "low": 0.662,
+            "high": 0.7542
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.9755,
+            "low": 0.969,
+            "high": 0.9799
+          },
+          "caught_5%": {
+            "value": 0.8901,
+            "low": 0.8608,
+            "high": 0.9105
+          },
+          "caught_1%": {
+            "value": 0.6764,
+            "low": 0.6249,
+            "high": 0.722
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.9704,
+            "low": 0.9625,
+            "high": 0.9756
+          },
+          "caught_5%": {
+            "value": 0.8387,
+            "low": 0.8067,
+            "high": 0.8616
+          },
+          "caught_1%": {
+            "value": 0.5208,
+            "low": 0.4653,
+            "high": 0.5694
+          }
+        }
+      },
+      "high_0.3_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.6746,
+            "low": 0.6653,
+            "high": 0.6836
+          },
+          "caught_5%": {
+            "value": 0.1554,
+            "low": 0.1323,
+            "high": 0.1771
+          },
+          "caught_1%": {
+            "value": 0.0372,
+            "low": 0.0262,
+            "high": 0.0499
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.7464,
+            "low": 0.7263,
+            "high": 0.764
+          },
+          "caught_5%": {
+            "value": 0.1767,
+            "low": 0.1431,
+            "high": 0.2099
+          },
+          "caught_1%": {
+            "value": 0.0434,
+            "low": 0.0282,
+            "high": 0.0594
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.8474,
+            "low": 0.8319,
+            "high": 0.8615
+          },
+          "caught_5%": {
+            "value": 0.3309,
+            "low": 0.3158,
+            "high": 0.351
+          },
+          "caught_1%": {
+            "value": 0.0467,
+            "low": 0.038,
+            "high": 0.0563
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.8526,
+            "low": 0.8372,
+            "high": 0.8654
+          },
+          "caught_5%": {
+            "value": 0.4521,
+            "low": 0.4078,
+            "high": 0.4952
+          },
+          "caught_1%": {
+            "value": 0.1653,
+            "low": 0.1288,
+            "high": 0.1986
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.8476,
+            "low": 0.8304,
+            "high": 0.861
+          },
+          "caught_5%": {
+            "value": 0.4488,
+            "low": 0.4006,
+            "high": 0.4926
+          },
+          "caught_1%": {
+            "value": 0.168,
+            "low": 0.1312,
+            "high": 0.2014
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.836,
+            "low": 0.8149,
+            "high": 0.8524
+          },
+          "caught_5%": {
+            "value": 0.3611,
+            "low": 0.3285,
+            "high": 0.3912
+          },
+          "caught_1%": {
+            "value": 0.1152,
+            "low": 0.0913,
+            "high": 0.1379
+          }
+        }
+      },
+      "high_0.5_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.7549,
+            "low": 0.7427,
+            "high": 0.766
+          },
+          "caught_5%": {
+            "value": 0.2669,
+            "low": 0.2395,
+            "high": 0.2937
+          },
+          "caught_1%": {
+            "value": 0.0742,
+            "low": 0.058,
+            "high": 0.0904
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.8373,
+            "low": 0.8159,
+            "high": 0.8562
+          },
+          "caught_5%": {
+            "value": 0.3457,
+            "low": 0.3026,
+            "high": 0.3875
+          },
+          "caught_1%": {
+            "value": 0.0867,
+            "low": 0.0622,
+            "high": 0.111
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.9275,
+            "low": 0.9158,
+            "high": 0.9377
+          },
+          "caught_5%": {
+            "value": 0.707,
+            "low": 0.6875,
+            "high": 0.723
+          },
+          "caught_1%": {
+            "value": 0.126,
+            "low": 0.1118,
+            "high": 0.142
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.9253,
+            "low": 0.9144,
+            "high": 0.9345
+          },
+          "caught_5%": {
+            "value": 0.6828,
+            "low": 0.6385,
+            "high": 0.7238
+          },
+          "caught_1%": {
+            "value": 0.3584,
+            "low": 0.3025,
+            "high": 0.4098
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.92,
+            "low": 0.9071,
+            "high": 0.9298
+          },
+          "caught_5%": {
+            "value": 0.6663,
+            "low": 0.6185,
+            "high": 0.708
+          },
+          "caught_1%": {
+            "value": 0.3588,
+            "low": 0.302,
+            "high": 0.4101
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.9186,
+            "low": 0.9035,
+            "high": 0.9302
+          },
+          "caught_5%": {
+            "value": 0.6202,
+            "low": 0.5789,
+            "high": 0.6543
+          },
+          "caught_1%": {
+            "value": 0.2715,
+            "low": 0.2278,
+            "high": 0.3117
+          }
+        }
+      },
+      "high_1_72h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.8725,
+            "low": 0.8597,
+            "high": 0.8832
+          },
+          "caught_5%": {
+            "value": 0.5721,
+            "low": 0.54,
+            "high": 0.6011
+          },
+          "caught_1%": {
+            "value": 0.237,
+            "low": 0.2106,
+            "high": 0.2627
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.9386,
+            "low": 0.9238,
+            "high": 0.9503
+          },
+          "caught_5%": {
+            "value": 0.7746,
+            "low": 0.7318,
+            "high": 0.8136
+          },
+          "caught_1%": {
+            "value": 0.3364,
+            "low": 0.2934,
+            "high": 0.3762
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.9844,
+            "low": 0.9791,
+            "high": 0.9882
+          },
+          "caught_5%": {
+            "value": 0.9607,
+            "low": 0.952,
+            "high": 0.9679
+          },
+          "caught_1%": {
+            "value": 0.739,
+            "low": 0.7193,
+            "high": 0.7562
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.979,
+            "low": 0.9735,
+            "high": 0.983
+          },
+          "caught_5%": {
+            "value": 0.9117,
+            "low": 0.8876,
+            "high": 0.9311
+          },
+          "caught_1%": {
+            "value": 0.7004,
+            "low": 0.6526,
+            "high": 0.7477
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.976,
+            "low": 0.97,
+            "high": 0.9807
+          },
+          "caught_5%": {
+            "value": 0.8999,
+            "low": 0.8713,
+            "high": 0.9244
+          },
+          "caught_1%": {
+            "value": 0.6791,
+            "low": 0.625,
+            "high": 0.7245
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.977,
+            "low": 0.9709,
+            "high": 0.9815
+          },
+          "caught_5%": {
+            "value": 0.8953,
+            "low": 0.8702,
+            "high": 0.9148
+          },
+          "caught_1%": {
+            "value": 0.6529,
+            "low": 0.6054,
+            "high": 0.6919
+          }
+        }
+      },
+      "drift_0.5_336h": {
+        "own_usual": {
+          "auc": {
+            "value": 0.838,
+            "low": 0.8249,
+            "high": 0.849
+          },
+          "caught_5%": {
+            "value": 0.2685,
+            "low": 0.244,
+            "high": 0.2951
+          },
+          "caught_1%": {
+            "value": 0.0806,
+            "low": 0.0684,
+            "high": 0.095
+          }
+        },
+        "fixed_gap": {
+          "auc": {
+            "value": 0.9129,
+            "low": 0.8954,
+            "high": 0.9271
+          },
+          "caught_5%": {
+            "value": 0.5545,
+            "low": 0.5123,
+            "high": 0.6001
+          },
+          "caught_1%": {
+            "value": 0.1103,
+            "low": 0.0852,
+            "high": 0.1404
+          }
+        },
+        "adaptive": {
+          "auc": {
+            "value": 0.9582,
+            "low": 0.9494,
+            "high": 0.9655
+          },
+          "caught_5%": {
+            "value": 0.859,
+            "low": 0.8415,
+            "high": 0.8754
+          },
+          "caught_1%": {
+            "value": 0.3448,
+            "low": 0.3286,
+            "high": 0.3622
+          }
+        },
+        "scaled": {
+          "auc": {
+            "value": 0.9513,
+            "low": 0.9418,
+            "high": 0.959
+          },
+          "caught_5%": {
+            "value": 0.7871,
+            "low": 0.7477,
+            "high": 0.8203
+          },
+          "caught_1%": {
+            "value": 0.5332,
+            "low": 0.4788,
+            "high": 0.5857
+          }
+        },
+        "scaled_distance": {
+          "auc": {
+            "value": 0.9471,
+            "low": 0.937,
+            "high": 0.9547
+          },
+          "caught_5%": {
+            "value": 0.7759,
+            "low": 0.7335,
+            "high": 0.8081
+          },
+          "caught_1%": {
+            "value": 0.5104,
+            "low": 0.4533,
+            "high": 0.5593
+          }
+        },
+        "boosted": {
+          "auc": {
+            "value": 0.9624,
+            "low": 0.9531,
+            "high": 0.9686
+          },
+          "caught_5%": {
+            "value": 0.8029,
+            "low": 0.7674,
+            "high": 0.8303
+          },
+          "caught_1%": {
+            "value": 0.5004,
+            "low": 0.4507,
+            "high": 0.5425
+          }
+        }
+      }
+    },
+    "false_alarms": {
+      "own_usual": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0412,
+            "high": 0.0597
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0366,
+            "high": 0.0644
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0072,
+            "high": 0.0136
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.0045,
+            "high": 0.0169
+          }
+        }
+      },
+      "fixed_gap": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0336,
+            "high": 0.0684
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0328,
+            "high": 0.0673
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0051,
+            "high": 0.0163
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.0041,
+            "high": 0.0156
+          }
+        }
+      },
+      "adaptive": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0416,
+            "high": 0.0597
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0412,
+            "high": 0.0597
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0066,
+            "high": 0.0144
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.0071,
+            "high": 0.0143
+          }
+        }
+      },
+      "scaled": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0431,
+            "high": 0.0569
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0443,
+            "high": 0.0558
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0071,
+            "high": 0.0137
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.0073,
+            "high": 0.0129
+          }
+        }
+      },
+      "scaled_distance": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0437,
+            "high": 0.0562
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0446,
+            "high": 0.0564
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0068,
+            "high": 0.0135
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.0068,
+            "high": 0.0135
+          }
+        }
+      },
+      "boosted": {
+        "5%": {
+          "low": {
+            "value": 0.05,
+            "low": 0.0428,
+            "high": 0.0572
+          },
+          "high": {
+            "value": 0.05,
+            "low": 0.0426,
+            "high": 0.0586
+          }
+        },
+        "1%": {
+          "low": {
+            "value": 0.01,
+            "low": 0.0072,
+            "high": 0.0132
+          },
+          "high": {
+            "value": 0.01,
+            "low": 0.0075,
+            "high": 0.0131
+          }
+        }
+      }
+    },
+    "rule_faults": {
+      "stuck_0_6h": {
+        "caught": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "false_alarms": {
+          "value": 0.0027,
+          "low": 0.001,
+          "high": 0.005
+        }
+      },
+      "stuck_0_24h": {
+        "caught": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "false_alarms": {
+          "value": 0.005,
+          "low": 0.0024,
+          "high": 0.008
+        }
+      },
+      "stuck_0_72h": {
+        "caught": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "false_alarms": {
+          "value": 0.0095,
+          "low": 0.0053,
+          "high": 0.0152
+        }
+      },
+      "spike_5_1h": {
+        "caught": {
+          "value": 0.8578,
+          "low": 0.8459,
+          "high": 0.8684
+        },
+        "false_alarms": {
+          "value": 0.0027,
+          "low": 0.0013,
+          "high": 0.0044
+        }
+      },
+      "spike_5_2h": {
+        "caught": {
+          "value": 0.896,
+          "low": 0.8867,
+          "high": 0.9058
+        },
+        "false_alarms": {
+          "value": 0.0047,
+          "low": 0.0027,
+          "high": 0.0068
+        }
+      },
+      "silent_0_12h": {
+        "caught": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "false_alarms": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "silent_0_48h": {
+        "caught": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "false_alarms": {
+          "value": 0.0032,
+          "low": 0.0017,
+          "high": 0.0054
+        }
+      }
+    },
+    "limits": {
+      "5%": {
+        "own_usual": {
+          "low": 0.8206428289413452,
+          "high": 0.6379705667495728
+        },
+        "fixed_gap": {
+          "low": 0.555620014667511,
+          "high": 0.49018990993499756
+        },
+        "adaptive": {
+          "low": 0.3244207799434662,
+          "high": 0.31852424144744873
+        },
+        "scaled": {
+          "low": 2.0097053050994873,
+          "high": 1.9516785144805908
+        },
+        "scaled_distance": {
+          "low": 1.9843074083328247,
+          "high": 1.9340095520019531
+        },
+        "boosted": {
+          "low": 1.7709410195758428,
+          "high": 1.6682135172462853
+        }
+      },
+      "1%": {
+        "own_usual": {
+          "low": 1.2395517826080322,
+          "high": 0.9542140960693359
+        },
+        "fixed_gap": {
+          "low": 0.9384579062461853,
+          "high": 0.7813006043434143
+        },
+        "adaptive": {
+          "low": 0.5748684406280518,
+          "high": 0.5890277624130249
+        },
+        "scaled": {
+          "low": 3.351400375366211,
+          "high": 3.3973591327667236
+        },
+        "scaled_distance": {
+          "low": 3.4191253185272217,
+          "high": 3.3767893314361572
+        },
+        "boosted": {
+          "low": 3.28751393686099,
+          "high": 3.4110519332401794
+        }
+      }
+    },
+    "long_limits_1%": {
+      "low": 3.3341197967529297,
+      "high": 2.905200242996216
+    },
+    "mean_auc": {
+      "own_usual": 0.7701,
+      "fixed_gap": 0.8427,
+      "adaptive": 0.9174,
+      "scaled": 0.9158,
+      "scaled_distance": 0.9115,
+      "boosted": 0.9074
+    },
+    "windows": {
+      "scaled_24": {
+        "low_0.3_24h": 0.8866,
+        "low_0.3_72h": 0.8745,
+        "low_0.3_168h": 0.8469,
+        "high_0.5_24h": 0.9091,
+        "high_0.5_72h": 0.8988,
+        "high_0.5_168h": 0.8741,
+        "mean": 0.8817
+      },
+      "scaled_72": {
+        "low_0.3_24h": 0.6718,
+        "low_0.3_72h": 0.904,
+        "low_0.3_168h": 0.8813,
+        "high_0.5_24h": 0.6825,
+        "high_0.5_72h": 0.9253,
+        "high_0.5_168h": 0.9062,
+        "mean": 0.8285
+      },
+      "scaled_168": {
+        "low_0.3_24h": 0.5746,
+        "low_0.3_72h": 0.7469,
+        "low_0.3_168h": 0.911,
+        "high_0.5_24h": 0.5782,
+        "high_0.5_72h": 0.7687,
+        "high_0.5_168h": 0.9327,
+        "mean": 0.752
+      },
+      "scaled_largest": {
+        "low_0.3_24h": 0.8022,
+        "low_0.3_72h": 0.8656,
+        "low_0.3_168h": 0.8908,
+        "high_0.5_24h": 0.8329,
+        "high_0.5_72h": 0.8903,
+        "high_0.5_168h": 0.9153,
+        "mean": 0.8662
+      }
+    }
+  }
+}
