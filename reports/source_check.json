@@ -1,0 +1,80 @@
+{
+  "command": "python -m aqwatch check",
+  "history size, GB": {
+    "expected": 1.16,
+    "found": 1.16,
+    "same": true
+  },
+  "history rows, million": {
+    "expected": 42.8,
+    "found": 42.8,
+    "same": true
+  },
+  "history last day": {
+    "expected": "2026-12-16",
+    "found": "2026-12-16",
+    "same": true
+  },
+  "recent file size, MB": {
+    "expected": 17,
+    "found": 17,
+    "same": true
+  },
+  "recent file stations": {
+    "expected": 589,
+    "found": 589,
+    "same": true
+  },
+  "recent file days": {
+    "expected": 7,
+    "found": 7,
+    "same": true
+  },
+  "cities with 5 or more stations": {
+    "expected": 22,
+    "found": 22,
+    "same": true
+  },
+  "Delhi stations": {
+    "expected": 59,
+    "found": 59,
+    "same": true
+  },
+  "Mumbai stations": {
+    "expected": 25,
+    "found": 25,
+    "same": true
+  },
+  "Hyderabad stations": {
+    "expected": 14,
+    "found": 14,
+    "same": true
+  },
+  "Bengaluru stations": {
+    "expected": 11,
+    "found": 11,
+    "same": true
+  },
+  "sunniest hour": {
+    "expected": 12,
+    "found": 12,
+    "same": true
+  },
+  "warmest hour": {
+    "expected": 14,
+    "found": 14,
+    "same": true
+  },
+  "cities missing from settings": {
+    "expected": "none",
+    "found": "none",
+    "same": true
+  },
+  "stations in our cities without coordinates": [
+    "site_100433",
+    "site_100438",
+    "site_100445",
+    "site_100447",
+    "site_100448"
+  ]
+}

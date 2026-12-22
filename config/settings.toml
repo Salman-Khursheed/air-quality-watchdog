@@ -1,0 +1,67 @@
+# All settings for the project. Every module reads this file through aqwatch/config.py.
+
+[sources]
+history_url = "https://github.com/Vonter/india-cpcb-aqi/releases/latest/download/cpcb-hourly-air-quality.parquet"
+history_min_bytes = 1_000_000_000
+recent_url = "https://raw.githubusercontent.com/Vonter/india-cpcb-aqi/main/data/latest-air-quality.parquet"
+recent_min_bytes = 3_000_000
+coordinates_url = "https://airquality.xkdr.org/v1"
+app_data_url = "https://github.com/Salman-Khursheed/air-quality-watchdog/releases/download/app-data"
+
+[data]
+timezone = "Asia/Kolkata"
+history_start = "2022-06-01"   # seven months before the build period, so its first features are complete
+min_stations = 5
+pollutants = ["pm25", "pm10"]
+invalid_low = 0.0              # values at or below this are invalid
+invalid_high = 985.0           # values at or above this are invalid
+cities = [
+  "Agra", "Ahmedabad", "Bengaluru", "Chennai", "Delhi", "Ghaziabad", "Greater Noida", "Howrah",
+  "Hyderabad", "Indore", "Jaipur", "Jodhpur", "Kolkata", "Lucknow", "Meerut", "Moradabad",
+  "Mumbai", "Navi Mumbai", "Noida", "Patna", "Pimpri-Chinchwad", "Pune",
+]
+
+[method]
+windows = [24, 72, 168]        # hours
+min_neighbours = 3
+distance_offset_km = 2.0
+baseline_hours = 720           # 30 days
+baseline_min_hours = 240
+window_min_share = 0.8
+scale_hours = 2880             # 120 days
+scale_min_hours = 720          # 30 days
+scale_floor = 0.05
+long_baseline_hours = 4320     # 180 days
+long_min_hours = 2160          # half of the 180 days
+moved_km = 1.0
+
+[rules]
+offline_hours = 12
+stuck_hours = 6
+impossible_hours = 3
+pm_ratio = 1.10                # PM2.5 may exceed PM10 by at most this factor
+spike_max_hours = 2
+spike_ratio = 3.0              # times the expected reading and the station's own recent level
+spike_min_difference = 50.0    # µg/m³
+
+[alerts]
+join_hours = 12
+close_hours = 24
+city_warning_share = 0.5
+
+[splits]
+build = ["2023-01-01", "2025-07-01"]       # end dates are not included
+validation = ["2025-07-01", "2026-01-01"]
+test = ["2026-01-01", "2026-12-17"]
+unseen_cities = ["Kolkata", "Jaipur", "Pune"]
+
+[app]
+history_days = 210
+recent_days = 90
+max_total_mb = 40
+
+# Confirmed permanent changes at a station (for example new surroundings or a replaced instrument).
+# The normal gap is learned again from the date given. Example:
+# [[accepted_changes]]
+# station_id = "site_0000"
+# date = "2026-05-01"

@@ -1,0 +1,193 @@
+{
+  "command": "python -m aqwatch clean",
+  "made_on": "2026-12-22",
+  "from": "2022-06-01",
+  "rule": "values <= 0 or >= 985 µg/m³ are invalid",
+  "note": "missing counts include the values removed as invalid",
+  "total": {
+    "stations": 245,
+    "hours": 8103192,
+    "pm25_invalid": 619,
+    "pm10_invalid": 1154,
+    "pm25_missing": 1527329,
+    "pm10_missing": 1532816
+  },
+  "cities": {
+    "Agra": {
+      "stations": 6,
+      "hours": 239040,
+      "pm25_invalid": 30,
+      "pm10_invalid": 3,
+      "pm25_missing": 20926,
+      "pm10_missing": 22467
+    },
+    "Ahmedabad": {
+      "stations": 9,
+      "hours": 358560,
+      "pm25_invalid": 7,
+      "pm10_invalid": 20,
+      "pm25_missing": 86038,
+      "pm10_missing": 86591
+    },
+    "Bengaluru": {
+      "stations": 14,
+      "hours": 526320,
+      "pm25_invalid": 77,
+      "pm10_invalid": 121,
+      "pm25_missing": 175484,
+      "pm10_missing": 115370
+    },
+    "Chennai": {
+      "stations": 9,
+      "hours": 358560,
+      "pm25_invalid": 121,
+      "pm10_invalid": 153,
+      "pm25_missing": 84979,
+      "pm10_missing": 82640
+    },
+    "Delhi": {
+      "stations": 59,
+      "hours": 1690608,
+      "pm25_invalid": 83,
+      "pm10_invalid": 406,
+      "pm25_missing": 184371,
+      "pm10_missing": 178294
+    },
+    "Ghaziabad": {
+      "stations": 9,
+      "hours": 187248,
+      "pm25_invalid": 18,
+      "pm10_invalid": 17,
+      "pm25_missing": 22416,
+      "pm10_missing": 22060
+    },
+    "Greater Noida": {
+      "stations": 7,
+      "hours": 85080,
+      "pm25_invalid": 7,
+      "pm10_invalid": 4,
+      "pm25_missing": 4838,
+      "pm10_missing": 4420
+    },
+    "Howrah": {
+      "stations": 5,
+      "hours": 171408,
+      "pm25_invalid": 7,
+      "pm10_invalid": 2,
+      "pm25_missing": 19801,
+      "pm10_missing": 19296
+    },
+    "Hyderabad": {
+      "stations": 14,
+      "hours": 557760,
+      "pm25_invalid": 0,
+      "pm10_invalid": 0,
+      "pm25_missing": 86209,
+      "pm10_missing": 128052
+    },
+    "Indore": {
+      "stations": 6,
+      "hours": 201696,
+      "pm25_invalid": 11,
+      "pm10_invalid": 47,
+      "pm25_missing": 82149,
+      "pm10_missing": 82197
+    },
+    "Jaipur": {
+      "stations": 7,
+      "hours": 224136,
+      "pm25_invalid": 8,
+      "pm10_invalid": 5,
+      "pm25_missing": 19644,
+      "pm10_missing": 19081
+    },
+    "Jodhpur": {
+      "stations": 5,
+      "hours": 183792,
+      "pm25_invalid": 4,
+      "pm10_invalid": 5,
+      "pm25_missing": 19741,
+      "pm10_missing": 19652
+    },
+    "Kolkata": {
+      "stations": 7,
+      "hours": 278880,
+      "pm25_invalid": 1,
+      "pm10_invalid": 2,
+      "pm25_missing": 12918,
+      "pm10_missing": 12844
+    },
+    "Lucknow": {
+      "stations": 7,
+      "hours": 270480,
+      "pm25_invalid": 16,
+      "pm10_invalid": 18,
+      "pm25_missing": 43742,
+      "pm10_missing": 43409
+    },
+    "Meerut": {
+      "stations": 5,
+      "hours": 129024,
+      "pm25_invalid": 2,
+      "pm10_invalid": 2,
+      "pm25_missing": 13567,
+      "pm10_missing": 11319
+    },
+    "Moradabad": {
+      "stations": 7,
+      "hours": 270480,
+      "pm25_invalid": 12,
+      "pm10_invalid": 0,
+      "pm25_missing": 52110,
+      "pm10_missing": 50809
+    },
+    "Mumbai": {
+      "stations": 30,
+      "hours": 1141584,
+      "pm25_invalid": 150,
+      "pm10_invalid": 170,
+      "pm25_missing": 295876,
+      "pm10_missing": 295068
+    },
+    "Navi Mumbai": {
+      "stations": 8,
+      "hours": 298176,
+      "pm25_invalid": 13,
+      "pm10_invalid": 81,
+      "pm25_missing": 108389,
+      "pm10_missing": 109584
+    },
+    "Noida": {
+      "stations": 8,
+      "hours": 165480,
+      "pm25_invalid": 31,
+      "pm10_invalid": 13,
+      "pm25_missing": 11256,
+      "pm10_missing": 11640
+    },
+    "Patna": {
+      "stations": 6,
+      "hours": 239040,
+      "pm25_invalid": 4,
+      "pm10_invalid": 24,
+      "pm25_missing": 17624,
+      "pm10_missing": 52869
+    },
+    "Pimpri-Chinchwad": {
+      "stations": 8,
+      "hours": 247752,
+      "pm25_invalid": 5,
+      "pm10_invalid": 32,
+      "pm25_missing": 68288,
+      "pm10_missing": 65178
+    },
+    "Pune": {
+      "stations": 9,
+      "hours": 278088,
+      "pm25_invalid": 12,
+      "pm10_invalid": 29,
+      "pm25_missing": 96963,
+      "pm10_missing": 99976
+    }
+  }
+}

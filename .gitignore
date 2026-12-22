@@ -1,0 +1,17 @@
+# private brief and local-only files
+AIR_QUALITY_WATCHDOG_BUILD_PLAN.md
+.local/
+.env
+
+# data that can be rebuilt
+data/raw/
+data/processed/
+
+# environments, caches and editor or tool settings
+.venv/
+__pycache__/
+*.pyc
+.*/
+!.github/
+!.streamlit/
+.streamlit/secrets.toml
