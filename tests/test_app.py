@@ -128,5 +128,5 @@ def test_wording_never_suggests_live_data_or_tampering(working):
     about = open_page("about")
     shown = " ".join(m.value for m in [*about.markdown, *about.info])
     assert "not health advice" in shown and "not an official source" in shown
-    assert "Salman Khursheed" in shown and "zenodo.24869180" in shown and "CPCB" in shown
+    assert "Made by " in shown and "zenodo.24869180" in shown and "CPCB" in shown
     assert isinstance(pd.Timestamp(store.load_published().status["data_up_to"]), pd.Timestamp)

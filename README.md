@@ -86,7 +86,7 @@ To rebuild everything from the source data (a 1.2 GB download):
 ## Limits
 
 - Not health advice, and not an official source. For official readings see the
-  [Central Pollution Control Board](https://cpcb.nic.in).
+  [Central Pollution Control Board](https://cpcb.gov.in).
 - A high reading may be real pollution nearby, so it is never called more than "needs checking".
 - Faults that last a day or less, or change the reading by less than about a third, are often missed.
 - It needs neighbours: cities with fewer than 5 stations are not covered.

@@ -12,7 +12,7 @@ ui.begin(
 )
 st.info(
     "This is not health advice and not an official source. For official readings see the "
-    "[Central Pollution Control Board](https://cpcb.nic.in).",
+    "[Central Pollution Control Board](https://cpcb.gov.in).",
     icon=":material/info:",
 )
 
