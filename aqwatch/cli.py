@@ -45,9 +45,20 @@ def main(argv: list[str] | None = None) -> None:
         sub.add_parser(name, help=text)
     e = sub.add_parser("evaluate", help="choose the method and limits on validation data")
     e.add_argument("--test", action="store_true", help="score the test period, once")
+    r = sub.add_parser("refresh", help="update the files the app reads with the newest readings")
+    r.add_argument("--force", action="store_true", help="run even if the source has not changed")
+    r.add_argument("--from-history", action="store_true", help="start again from the full history")
+    sub.add_parser("sample", help="cut the bundled sample out of the current app files")
     args = parser.parse_args(argv)
     if args.command == "evaluate":
         evaluate(args.test)
+    elif args.command in ("refresh", "sample"):
+        from aqwatch import refresh
+
+        if args.command == "sample":
+            refresh.make_sample()
+        else:
+            refresh.refresh(args.force, args.from_history)
     else:
         steps = {
             "download": pipeline.download_all,

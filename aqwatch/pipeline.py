@@ -25,6 +25,7 @@ from aqwatch.stations import equal_weights, load_moves, load_stations, restart_m
 
 HOURLY_FILE = PROCESSED / "hourly.parquet"
 ALERTS_FILE = PROCESSED / "alerts.parquet"
+TRACKS_FILE = PROCESSED / "tracks.parquet"
 KEEP = LABELS + ["ts", "pm25", "pm10", "pm25_bad", "pm10_bad"]
 
 
@@ -102,16 +103,18 @@ def city_readings(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
 def _detect_city(city: str, start: str):
     df = load_city(city, start)
     ids = df["station_id"].unique()
-    return detect(city_readings(df), equal_weights(ids), load_settings()).table.assign(city=city)
+    found = detect(city_readings(df), equal_weights(ids), load_settings())
+    return found.table.assign(city=city), found.tracks.assign(city=city)
 
 
 def detect_history(start: str = "2025-01-01") -> pd.DataFrame:
-    """Find every alert since `start` in all cities. Writes data/processed/alerts.parquet."""
+    """Find every alert since `start` in all cities. Writes alerts.parquet and tracks.parquet."""
     cities = sorted(load_settings()["data"]["cities"], key=lambda c: c not in ("Delhi", "Mumbai"))
     with ProcessPoolExecutor(4) as pool:
         parts = list(pool.map(_detect_city, cities, [start] * len(cities)))
-    out = pd.concat(parts, ignore_index=True)
+    out, tracks = (pd.concat(x, ignore_index=True) for x in zip(*parts, strict=True))
     out.to_parquet(ALERTS_FILE, index=False)
+    tracks.to_parquet(TRACKS_FILE, index=False)
     print(f"{len(out):,} alerts since {start}")
     return out
 

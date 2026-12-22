@@ -1,0 +1,36 @@
+{
+  "made_at": "2026-12-22T07:57:40Z",
+  "data_up_to": "2026-12-16T23:00:00+05:30",
+  "history_from": "2026-05-21T00:00:00+05:30",
+  "source_etag": "W/\"1a92647200dd203a8e4f66dae57e38421c8c3f3cecb4c91155d9cd1172ad0706\"",
+  "stations": 243,
+  "reporting": 223,
+  "counts": {
+    "pm25": {
+      "OK": 125,
+      "NEEDS CHECKING": 49,
+      "NOT ENOUGH DATA": 31,
+      "OFFLINE": 25,
+      "PROBABLY FAULTY": 13
+    },
+    "pm10": {
+      "OK": 136,
+      "NEEDS CHECKING": 40,
+      "NOT ENOUGH DATA": 26,
+      "OFFLINE": 25,
+      "PROBABLY FAULTY": 16
+    }
+  },
+  "warnings": {
+    "Chennai": {
+      "pm25": "Most stations in this city disagree with each other.",
+      "pm10": "Most stations in this city disagree with each other."
+    },
+    "Indore": {
+      "pm25": "Most stations in this city disagree with each other."
+    },
+    "Moradabad": {
+      "pm25": "Most stations in this city disagree with each other."
+    }
+  }
+}

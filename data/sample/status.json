@@ -1,0 +1,22 @@
+{
+  "made_at": "2026-12-22T07:57:40Z",
+  "data_up_to": "2026-12-16T23:00:00+05:30",
+  "history_from": "2026-05-21T00:00:00+05:30",
+  "source_etag": "",
+  "stations": 19,
+  "reporting": 19,
+  "counts": {
+    "pm25": {
+      "OK": 11,
+      "NEEDS CHECKING": 7,
+      "NOT ENOUGH DATA": 1
+    },
+    "pm10": {
+      "OK": 11,
+      "NEEDS CHECKING": 5,
+      "PROBABLY FAULTY": 2,
+      "NOT ENOUGH DATA": 1
+    }
+  },
+  "warnings": {}
+}
