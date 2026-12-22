@@ -187,3 +187,20 @@ def test_closed_alert_reports_its_worst_readings_not_its_last(settings):
     wide.iloc[60 * 24 : 75 * 24, 0] *= 0.4
     a = pm25(run(wide, settings), "LOW").iloc[0]
     assert not a.open and a.actual / a.expected == pytest.approx(0.4, abs=0.08)
+
+
+def test_asking_for_one_station_gives_the_same_answer_as_asking_for_all(settings):
+    wide = multiply_last(make_city(days=90), 0.4, 5, "B")
+    wide.iloc[500:510, 1] = 50.0
+    every, one = run(wide, settings), run(wide, settings, only=["B"])
+    mine = every.table[every.table.station_id == "B"].reset_index(drop=True)
+    pd.testing.assert_frame_equal(mine, one.table)
+    pd.testing.assert_series_equal(every.expected["pm25"]["B"], one.expected["pm25"]["B"])
+
+
+def test_expected_readings_do_not_follow_a_fault(settings):
+    wide = make_city(days=150)
+    truth = wide["A"].copy()
+    wide = multiply_last(wide, 0.4, 60, "A")
+    expected = run(wide, settings).expected["pm25"]["A"]
+    assert (expected / truth).iloc[-20 * 24 :].median() == pytest.approx(1, abs=0.08)

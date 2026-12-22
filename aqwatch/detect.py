@@ -1,7 +1,7 @@
 """Turn gaps and rule checks into alerts with a start, an end and a status."""
 
 import copy
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
@@ -28,6 +28,7 @@ TRACK_COLUMNS = [
 class Alerts:
     table: pd.DataFrame  # one row per alert, for people
     tracks: pd.DataFrame  # the frozen normal gaps behind them, needed to continue later
+    expected: dict = field(default_factory=dict)  # hour by station, for each pollutant
 
 
 def accept_new_normal(settings: dict, station_id: str, date: str) -> dict:
@@ -94,6 +95,7 @@ class _Station:
         """Compare the last 72 hours with the 30 days before them."""
         n, tracks = len(H), []
         B, scale, clean = B.copy(), scale.copy(), self.gap.copy()
+        self.normal = B  # the normal gap as finally used, kept for the expected readings
         change = H - B
         seeds = list(seeds)
         at = 0
@@ -127,6 +129,9 @@ class _Station:
                     "short", sign, i, start, last, resume, normal, spread, max(peak, high), latest
                 )
             )
+            if froze or peak > strong:
+                B[max(start, 0) : last + 1] = normal
+            self.normal = B
             if resume is None:
                 return tracks
             at = resume
@@ -267,14 +272,14 @@ def base_tables(gap: pd.DataFrame, settings: dict) -> dict[str, pd.DataFrame]:
     return out
 
 
-def _gap_tracks(wide, weights, pollutant, settings, prior, cutoff) -> pd.DataFrame:
-    gaps = compute_gaps(wide, weights)
+def _gap_tracks(wide, gaps, pollutant, settings, prior, cutoff):
+    """The LOW and HIGH tracks of every station in `gaps`, and the readings it should have shown."""
     t = base_tables(gaps["gap"], settings)
     index = wide.index
     resets = _resets(settings, index)
     row = int(index.searchsorted(cutoff)) if cutoff is not None else 0
-    tracks = []
-    for s in wide.columns:
+    tracks, expected = [], {}
+    for s in gaps["gap"].columns:
         one = _Station(gaps["gap"][s], settings["thresholds"][pollutant], settings, resets.get(s))
         column = {k: v[s].to_numpy(dtype=float) for k, v in t.items()}
         for kind, a, b in (("short", "H", "B"), ("long", "M", "L")):
@@ -292,7 +297,8 @@ def _gap_tracks(wide, weights, pollutant, settings, prior, cutoff) -> pd.DataFra
                 track |= {"station_id": s, "pollutant": pollutant}
                 track |= {"expected": usual.where(seen.notna()).median(), "actual": seen.median()}
                 tracks.append(track)
-    return pd.DataFrame(tracks, columns=TRACK_COLUMNS)
+        expected[s] = np.expm1(gaps["neighbours"][s] + one.normal)
+    return pd.DataFrame(tracks, columns=TRACK_COLUMNS), pd.DataFrame(expected, index=index)
 
 
 def _alerts_from_tracks(tracks: pd.DataFrame, settings: dict) -> pd.DataFrame:
@@ -377,30 +383,36 @@ def detect(
     settings: dict,
     prior: pd.DataFrame | None = None,
     cutoff: pd.Timestamp | None = None,
+    only: list[str] | None = None,
 ) -> Alerts:
     """Find every alert in one city.
 
     `readings` holds hour by station tables: pm25, pm10, pm25_bad and pm10_bad.
     To continue from an earlier run, pass its `tracks` as `prior` and the first new hour as
     `cutoff`: earlier alerts keep their frozen normal gap and no new ones open before the cutoff.
+    `only` limits the answer to some stations.
     """
-    tables, tracks = [], []
+    tables, tracks, shown = [], [], {}
     for p in POLLUTANTS:
         wide = readings[p]
         if wide.shape[1] == 0:
             continue
-        t = _gap_tracks(wide, weights, p, settings, prior, cutoff)
-        gaps = compute_gaps(wide, weights)
+        gaps = compute_gaps(wide, weights, only)
+        t, shown[p] = _gap_tracks(wide, gaps, p, settings, prior, cutoff)
         expected = np.expm1(gaps["neighbours"] + normal_gap(gaps["gap"], WINDOW))
         tracks.append(t)
         tables.append(_alerts_from_tracks(t, settings))
-        tables += _rule_alerts(readings, p, gaps["neighbours"], expected, settings)
+        asked = readings
+        if only:
+            asked = {k: v.loc[:, v.columns.isin(only)] for k, v in readings.items()}
+        tables += _rule_alerts(asked, p, gaps["neighbours"], expected, settings)
     tables = [t for t in tables if len(t)]
     tracks = [t for t in tracks if len(t)]
     table = pd.concat(tables, ignore_index=True) if tables else pd.DataFrame(columns=ALERT_COLUMNS)
     return Alerts(
         _join(table, settings["alerts"]["join_hours"]),
         pd.concat(tracks, ignore_index=True) if tracks else pd.DataFrame(columns=TRACK_COLUMNS),
+        shown,
     )
 
 
