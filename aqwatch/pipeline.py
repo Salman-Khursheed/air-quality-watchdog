@@ -1,6 +1,7 @@
 """The data steps behind the command line: download, clean and check."""
 
 import json
+from concurrent.futures import ProcessPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -17,10 +18,13 @@ from aqwatch.config import (
     REPORTS,
     load_settings,
 )
+from aqwatch.detect import detect
 from aqwatch.download import download_file
-from aqwatch.stations import load_stations
+from aqwatch.gaps import compute_features, compute_gaps
+from aqwatch.stations import equal_weights, load_moves, load_stations, restart_moved
 
 HOURLY_FILE = PROCESSED / "hourly.parquet"
+ALERTS_FILE = PROCESSED / "alerts.parquet"
 KEEP = LABELS + ["ts", "pm25", "pm10", "pm25_bad", "pm10_bad"]
 
 
@@ -80,12 +84,56 @@ def load_city(city: str, start: str | None = None, end: str | None = None) -> pd
         rows &= ds.field("ts") >= pd.Timestamp(start, tz=zone)
     if end:
         rows &= ds.field("ts") < pd.Timestamp(end, tz=zone)
-    return ds.dataset(HOURLY_FILE).to_table(filter=rows).to_pandas()
+    df = ds.dataset(HOURLY_FILE).to_table(filter=rows).to_pandas()
+    return restart_moved(df, load_moves())
 
 
 def city_wide(df: pd.DataFrame, pollutant: str) -> pd.DataFrame:
     """Hour by station table without stations that never report this pollutant."""
     return to_wide(df, pollutant).dropna(axis=1, how="all")
+
+
+def city_readings(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """The four hour by station tables that the detector needs, from one city's tidy readings."""
+    out = {p: city_wide(df, p) for p in ("pm25", "pm10")}
+    return out | {f"{p}_bad": to_wide(df, f"{p}_bad") for p in ("pm25", "pm10")}
+
+
+def _detect_city(city: str, start: str):
+    df = load_city(city, start)
+    ids = df["station_id"].unique()
+    return detect(city_readings(df), equal_weights(ids), load_settings()).table.assign(city=city)
+
+
+def detect_history(start: str = "2025-01-01") -> pd.DataFrame:
+    """Find every alert since `start` in all cities. Writes data/processed/alerts.parquet."""
+    cities = sorted(load_settings()["data"]["cities"], key=lambda c: c not in ("Delhi", "Mumbai"))
+    with ProcessPoolExecutor(4) as pool:
+        parts = list(pool.map(_detect_city, cities, [start] * len(cities)))
+    out = pd.concat(parts, ignore_index=True)
+    out.to_parquet(ALERTS_FILE, index=False)
+    print(f"{len(out):,} alerts since {start}")
+    return out
+
+
+def write_features(start: str = "2026-01-01") -> None:
+    """Write the features of every station since `start`, for anyone who wants to look inside."""
+    path, writer = PROCESSED / "features.parquet", None
+    first = pd.Timestamp(start, tz=load_settings()["data"]["timezone"])
+    before = f"{first - pd.Timedelta(days=170):%Y-%m-%d}"  # enough to look back
+    rows = 0
+    for city in sorted(load_settings()["data"]["cities"]):
+        df = load_city(city, before)
+        weights = equal_weights(df["station_id"].unique())
+        for p in load_settings()["data"]["pollutants"]:
+            f = compute_features(compute_gaps(city_wide(df, p), weights))
+            f = f[f["ts"] >= first].assign(city=city, pollutant=p)
+            table = pa.Table.from_pandas(f, preserve_index=False)
+            writer = writer or pq.ParquetWriter(path, table.schema, compression="zstd")
+            writer.write_table(table)
+            rows += len(f)
+    writer.close()
+    print(f"{rows:,} rows in {path.name}")
 
 
 def check_facts() -> dict:

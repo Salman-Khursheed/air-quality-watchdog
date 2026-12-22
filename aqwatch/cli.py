@@ -15,6 +15,18 @@ def explore() -> None:
     run()
 
 
+def review() -> None:
+    from aqwatch.realworld import review as run
+
+    run()
+
+
+def report() -> None:
+    from aqwatch.report import write_reports
+
+    write_reports()
+
+
 def main(argv: list[str] | None = None) -> None:
     from aqwatch import pipeline
 
@@ -25,6 +37,10 @@ def main(argv: list[str] | None = None) -> None:
         "clean": "make the cleaned hourly table",
         "check": "compare the source files with the facts we rely on",
         "explore": "describe the data in reports/data_overview.md",
+        "features": "write the features of every station since 2026",
+        "detect": "find every alert since 2025",
+        "report": "write reports/evaluation.md and its charts from the saved numbers",
+        "review": "check alerts and estimates against the real world",
     }.items():
         sub.add_parser(name, help=text)
     e = sub.add_parser("evaluate", help="choose the method and limits on validation data")
@@ -38,6 +54,10 @@ def main(argv: list[str] | None = None) -> None:
             "clean": pipeline.clean_history,
             "check": pipeline.check_facts,
             "explore": explore,
+            "features": pipeline.write_features,
+            "detect": pipeline.detect_history,
+            "report": report,
+            "review": review,
         }
         steps[args.command]()
 

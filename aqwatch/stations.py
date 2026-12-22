@@ -27,6 +27,31 @@ def load_stations(path: Path = STATIONS_FILE) -> pd.DataFrame:
     return reject_outside_india(df).dropna().reset_index(drop=True)
 
 
+def mark_moves(new: pd.DataFrame, old: pd.DataFrame, today: str) -> pd.DataFrame:
+    """Add `moved_on`: the day we first saw a station more than 1 km from where it used to be."""
+    before = old.set_index("station_id").reindex(new["station_id"])
+    km = distance_km(*(t[c].to_numpy(float) for t in (before, new) for c in ("lat", "lon")))
+    moved = km > load_settings()["method"]["moved_km"]
+    known = before["moved_on"].astype(object).to_numpy()
+    return new.assign(moved_on=np.where(moved, today, known))
+
+
+def load_moves(path: Path = STATIONS_FILE) -> dict[str, str]:
+    """Stations that moved, with the day their history starts again."""
+    df = pd.read_csv(path, comment="#").dropna(subset=["moved_on"])
+    return dict(zip(df["station_id"], df["moved_on"], strict=True))
+
+
+def restart_moved(df: pd.DataFrame, moves: dict[str, str]) -> pd.DataFrame:
+    """Forget what a station read before it moved: it was measuring somewhere else."""
+    df = df.copy()
+    for station, day in moves.items():
+        old = (df["station_id"] == station) & (df["ts"] < pd.Timestamp(day, tz=df["ts"].dt.tz))
+        df.loc[old, ["pm25", "pm10"]] = np.nan
+        df.loc[old, ["pm25_bad", "pm10_bad"]] = False
+    return df
+
+
 def fetch_coordinates(path: Path = STATIONS_FILE) -> int:
     """Rebuild the committed coordinates file. Needs XKDR_API_KEY in the environment."""
     key = os.environ.get("XKDR_API_KEY")
@@ -42,11 +67,15 @@ def fetch_coordinates(path: Path = STATIONS_FILE) -> int:
     df = pd.read_csv(io.StringIO(r.content.decode("utf-8")))
     df = df.rename(columns={"latitude": "lat", "longitude": "lon", "city_name": "city"})
     df = reject_outside_india(df).dropna(subset=["lat", "lon"]).sort_values("station_id")
+    if path.exists():
+        df = mark_moves(df, pd.read_csv(path, comment="#"), f"{date.today()}")
+    else:
+        df["moved_on"] = None
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(f"# Source: India Air Quality Database, XKDR Forum. Fetched {date.today()}.\n")
         f.write("# Patnaik, A. (2026), doi:10.5281/zenodo.24869180. Licence: CC BY 4.0.\n")
-        columns = ["station_id", "station_name", "city", "source", "lat", "lon"]
+        columns = ["station_id", "station_name", "city", "source", "lat", "lon", "moved_on"]
         df[columns].to_csv(f, index=False, lineterminator="\n")
     return len(df)
 

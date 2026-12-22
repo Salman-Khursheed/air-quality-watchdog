@@ -1,0 +1,31 @@
+number,station_id,station,code,start,end,severity,read,expected,verdict,reason
+1,site_5805,"Kopripada-Vashi, Navi Mumbai",LOW,2026-04-21,2026-05-01,15.11,5.0,59.3,clear fault,"Fell to 2 to 8 for four days while the rest of the city read 40 or more, then came back."
+2,site_309,"Victoria, Kolkata",HIGH,2026-03-17,2026-10-09,15.03,98.8,19.6,possible,"Two to three times its neighbours through the monsoon and out of step with them, but a local source cannot be ruled out."
+3,site_6080,"IGNOU_Maidan Garhi, Delhi",LOW,2026-06-16,2026-12-16,13.48,78.1,139.6,clear fault,"About a third of the expected level for five months, then back to normal within a day or two."
+4,site_5111,"Jadavpur, Kolkata",LOW,2026-06-19,2026-06-26,13.19,3.4,23.2,clear fault,"Dropped overnight to about 3 to 6 while its neighbours rose, and recovered just as suddenly a week later."
+5,site_1558,"Silk Board, Bengaluru",HIGH,2026-08-27,2026-10-22,11.92,61.6,13.2,possible,"Jumped to three times the expected level after one day near zero, then faded over three weeks. Could be local work or traffic."
+6,site_301,"Anand Vihar, Delhi",LOW,2026-09-06,2026-09-08,10.74,1.0,24.7,clear fault,"Read exactly 1 for two days while the city's typical level was about 20, days after reading over 100."
+7,site_163,"Peenya, Bengaluru",HIGH,2026-11-07,2026-12-05,9.78,36.2,6.3,looks real,"It had read far below the city before this. The rise brought it back to the city's level, so the earlier period is the doubtful one."
+8,site_6078,"Cantonment Area, Delhi",HIGH,2026-04-17,2026-07-05,9.49,46.0,8.3,looks real,A small rise at a station that stays among the lowest in the city and follows its ups and downs.
+9,site_6076,"JNU, Delhi",LOW,2026-09-24,2026-10-01,9.32,1.0,14.9,possible,Read 1 for days while the whole city was also very clean. It may simply have reached its lowest value.
+10,site_5556,"Eco Herbal Park, Moradabad",HIGH,2026-01-30,2026-05-08,9.28,69.6,28.4,looks real,Somewhat above its neighbours but follows every rise and fall they show.
+11,site_5110,"Fort William, Kolkata",HIGH,2026-07-24,2026-12-16,9.04,58.4,37.0,looks real,Follows the city closely and is only a little above the expected line.
+12,site_5364,"Royapuram, Chennai",HIGH,2026-01-12,2026-12-16,8.47,14.1,6.1,clear fault,Stayed almost constant near 24 for about three months while every other station varied.
+13,site_1425,"Major Dhyan Chand National Stadium, Delhi",LOW,2026-08-29,2026-09-20,8.09,1.0,16.7,clear fault,Sank to 1 and stayed there for days while other stations read 15 to 30.
+14,site_5620,"Kashiram Nagar, Moradabad",HIGH,2026-08-08,2026-12-05,7.9,140.2,40.1,possible,About twice the expected level for four months but follows the city's pattern. Could be a local source or a wrong calibration.
+15,site_5119,"Sion, Mumbai",LOW,2026-04-30,2026-05-17,7.79,7.6,28.2,clear fault,"After spikes above the chart it sat near 7 for over two weeks, then jumped to 30 in a day."
+16,site_1434,"Wazirpur, Delhi",HIGH,2026-07-10,2026-09-05,7.72,76.0,29.4,possible,Well above its neighbours for two months with a pattern of its own. A nearby source is just as likely.
+17,site_5613,"Transport Nagar, Moradabad",HIGH,2026-09-01,2026-10-10,7.68,58.5,30.6,looks real,Higher than expected but moves together with the city throughout.
+18,site_5363,"Perungudi, Chennai",HIGH,2026-07-11,2026-07-16,7.39,78.7,20.1,clear fault,"Three days off the chart, then a drop to less than half its earlier level that lasted for weeks."
+19,site_5960,"Byculla, Mumbai",LOW,2026-02-16,2026-03-01,7.28,14.6,39.0,possible,"Less than half the expected level for two weeks, though it still follows the city's shape."
+20,site_5765,"Thergaon, Pimpri Chinchwad",LOW,2026-07-21,2026-12-16,7.28,64.0,148.5,looks real,Sits in the middle of the city's range. The expected line is too high because the station used to read above the others.
+21,site_122,"Mandir Marg, Delhi",LOW,2026-01-22,2026-03-04,7.23,25.0,77.9,clear fault,"Slid slowly to a third of the expected level, then jumped up in one day, as after a service visit."
+22,site_5113,"Borivali East, Mumbai",LOW,2026-10-09,2026-12-16,7.21,38.9,53.9,looks real,Close to the expected line and moves with it.
+23,site_1393,"Adarsh Nagar, Jaipur",HIGH,2026-09-10,2026-09-19,6.95,56.5,28.5,looks real,"Two high days, then ordinary readings."
+24,site_5464,"Manoharpur, Agra",HIGH,2026-06-18,2026-12-16,6.8,44.9,16.1,clear fault,Jumped from about 20 to 65 in one day and stayed nearly level for three months while the city read about 15.
+25,site_5963,"Sewri, Mumbai",LOW,2026-08-01,2026-08-14,6.69,4.5,15.7,clear fault,Fell overnight from about 20 to 5 and stayed there for two weeks.
+26,site_5122,"Sector-116, Noida",HIGH,2026-07-09,2026-10-10,6.63,50.8,21.3,possible,Around 1.7 times the expected level for three months but follows the city's pattern.
+27,site_5408,"Transport Nagar-Nigdi, Pimpri-Chinchwad",HIGH,2026-07-06,2026-12-16,6.58,65.5,47.0,possible,"Moved from the bottom to the top of the city's range and stayed there, while following its pattern."
+28,site_5452,"Raikhad, Ahmedabad",LOW,2026-05-01,2026-08-22,6.44,8.7,32.9,possible,"Slowly sank to half the expected level over three months, then partly recovered."
+29,site_100412,"Jharoda Kalan, Delhi-DPCC",LOW,2026-11-21,2026-12-01,6.15,13.1,101.9,clear fault,"Repeated one value, 13, for over a week while most other stations read 60 to 250."
+30,site_1423,"Jahangirpuri, Delhi",HIGH,2026-06-13,2026-08-06,6.11,43.0,20.9,looks real,Within the city's usual range and moves with it.

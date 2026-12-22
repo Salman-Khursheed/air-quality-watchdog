@@ -1,0 +1,311 @@
+{
+  "command": "python -m aqwatch review",
+  "review": {
+    "alerts": 30,
+    "reviewed": 30,
+    "counts": {
+      "clear fault": 12,
+      "possible": 9,
+      "looks real": 9
+    },
+    "by_code": {
+      "HIGH clear fault": 3,
+      "HIGH looks real": 7,
+      "HIGH possible": 6,
+      "LOW clear fault": 9,
+      "LOW looks real": 2,
+      "LOW possible": 3
+    },
+    "note": "One reviewer's judgement from charts. Not confirmed with station operators."
+  },
+  "embassy": {
+    "Delhi": {
+      "hours": 33391,
+      "first": "2023-01-01",
+      "last": "2026-11-23",
+      "correlation_hourly": 0.958,
+      "correlation_daily": 0.987,
+      "embassy_mean": 93.2,
+      "average_gap": -1.7,
+      "average_size_of_gap": 14.7,
+      "nearest_station_km": 1.8
+    },
+    "Chennai": {
+      "hours": 24120,
+      "first": "2023-01-01",
+      "last": "2026-11-23",
+      "correlation_hourly": 0.856,
+      "correlation_daily": 0.955,
+      "embassy_mean": 31.8,
+      "average_gap": -6.2,
+      "average_size_of_gap": 8.3,
+      "nearest_station_km": 2.2
+    },
+    "Kolkata": {
+      "hours": 17731,
+      "first": "2023-01-01",
+      "last": "2025-02-21",
+      "correlation_hourly": 0.93,
+      "correlation_daily": 0.966,
+      "embassy_mean": 79.5,
+      "average_gap": -31.1,
+      "average_size_of_gap": 32.5,
+      "nearest_station_km": 2.2
+    },
+    "Mumbai": {
+      "hours": 20392,
+      "first": "2023-01-01",
+      "last": "2026-11-23",
+      "correlation_hourly": 0.664,
+      "correlation_daily": 0.866,
+      "embassy_mean": 49.1,
+      "average_gap": -10.3,
+      "average_size_of_gap": 17.3,
+      "nearest_station_km": 1.6
+    },
+    "Hyderabad": {
+      "hours": 23967,
+      "first": "2023-01-01",
+      "last": "2026-04-06",
+      "correlation_hourly": 0.68,
+      "correlation_daily": 0.812,
+      "embassy_mean": 49.2,
+      "average_gap": -14.8,
+      "average_size_of_gap": 22.6,
+      "nearest_station_km": 3.7
+    }
+  },
+  "city_averages": {
+    "note": "Stations with a PROBABLY FAULTY alert covering at least half of the day are left out. Days with fewer than 3 stations left are skipped. Only LOW, STUCK and IMPOSSIBLE readings can be PROBABLY FAULTY, so leaving them out mostly raises an average.",
+    "cities": {
+      "Agra": {
+        "days": 347,
+        "days_with_a_flag_pct": 70.6,
+        "year_average": 43.3,
+        "year_average_without": 45.3,
+        "largest_day_change_pct": 22.2
+      },
+      "Ahmedabad": {
+        "days": 347,
+        "days_with_a_flag_pct": 85.0,
+        "year_average": 43.3,
+        "year_average_without": 45.6,
+        "largest_day_change_pct": 35.4
+      },
+      "Bengaluru": {
+        "days": 346,
+        "days_with_a_flag_pct": 72.3,
+        "year_average": 32.3,
+        "year_average_without": 34.5,
+        "largest_day_change_pct": 49.6
+      },
+      "Chennai": {
+        "days": 334,
+        "days_with_a_flag_pct": 66.8,
+        "year_average": 31.7,
+        "year_average_without": 32.0,
+        "largest_day_change_pct": -26.2
+      },
+      "Delhi": {
+        "days": 347,
+        "days_with_a_flag_pct": 84.4,
+        "year_average": 80.0,
+        "year_average_without": 81.6,
+        "largest_day_change_pct": 16.0
+      },
+      "Ghaziabad": {
+        "days": 347,
+        "days_with_a_flag_pct": 51.3,
+        "year_average": 84.9,
+        "year_average_without": 87.1,
+        "largest_day_change_pct": 34.6
+      },
+      "Greater Noida": {
+        "days": 47,
+        "days_with_a_flag_pct": 0.0,
+        "year_average": 104.8,
+        "year_average_without": 104.8,
+        "largest_day_change_pct": 0.0
+      },
+      "Howrah": {
+        "days": 347,
+        "days_with_a_flag_pct": 64.6,
+        "year_average": 43.9,
+        "year_average_without": 45.2,
+        "largest_day_change_pct": 23.3
+      },
+      "Hyderabad": {
+        "days": 347,
+        "days_with_a_flag_pct": 56.2,
+        "year_average": 29.9,
+        "year_average_without": 30.4,
+        "largest_day_change_pct": 23.0
+      },
+      "Indore": {
+        "days": 331,
+        "days_with_a_flag_pct": 45.6,
+        "year_average": 38.6,
+        "year_average_without": 40.2,
+        "largest_day_change_pct": 37.0
+      },
+      "Jaipur": {
+        "days": 347,
+        "days_with_a_flag_pct": 28.0,
+        "year_average": 51.4,
+        "year_average_without": 52.1,
+        "largest_day_change_pct": 12.8
+      },
+      "Jodhpur": {
+        "days": 347,
+        "days_with_a_flag_pct": 27.1,
+        "year_average": 35.2,
+        "year_average_without": 35.8,
+        "largest_day_change_pct": 15.6
+      },
+      "Kolkata": {
+        "days": 347,
+        "days_with_a_flag_pct": 32.9,
+        "year_average": 41.1,
+        "year_average_without": 41.6,
+        "largest_day_change_pct": 16.8
+      },
+      "Lucknow": {
+        "days": 347,
+        "days_with_a_flag_pct": 13.3,
+        "year_average": 50.1,
+        "year_average_without": 50.6,
+        "largest_day_change_pct": 14.0
+      },
+      "Meerut": {
+        "days": 268,
+        "days_with_a_flag_pct": 29.9,
+        "year_average": 75.4,
+        "year_average_without": 74.3,
+        "largest_day_change_pct": -42.3
+      },
+      "Moradabad": {
+        "days": 344,
+        "days_with_a_flag_pct": 24.4,
+        "year_average": 41.9,
+        "year_average_without": 42.4,
+        "largest_day_change_pct": 18.7
+      },
+      "Mumbai": {
+        "days": 347,
+        "days_with_a_flag_pct": 100.0,
+        "year_average": 31.8,
+        "year_average_without": 33.1,
+        "largest_day_change_pct": 19.9
+      },
+      "Navi Mumbai": {
+        "days": 344,
+        "days_with_a_flag_pct": 70.1,
+        "year_average": 34.3,
+        "year_average_without": 35.3,
+        "largest_day_change_pct": 42.2
+      },
+      "Noida": {
+        "days": 343,
+        "days_with_a_flag_pct": 28.0,
+        "year_average": 78.5,
+        "year_average_without": 79.5,
+        "largest_day_change_pct": -18.2
+      },
+      "Patna": {
+        "days": 347,
+        "days_with_a_flag_pct": 30.3,
+        "year_average": 46.2,
+        "year_average_without": 47.2,
+        "largest_day_change_pct": 36.5
+      },
+      "Pimpri-Chinchwad": {
+        "days": 347,
+        "days_with_a_flag_pct": 47.6,
+        "year_average": 41.9,
+        "year_average_without": 43.1,
+        "largest_day_change_pct": 30.5
+      },
+      "Pune": {
+        "days": 347,
+        "days_with_a_flag_pct": 27.1,
+        "year_average": 39.8,
+        "year_average_without": 40.6,
+        "largest_day_change_pct": 29.2
+      }
+    },
+    "largest_single_days": [
+      {
+        "city": "Bengaluru",
+        "day": "2026-06-07",
+        "all_stations": 10.0,
+        "without_flagged": 14.9,
+        "change_pct": 49.6,
+        "stations": 6,
+        "flagged": 3
+      },
+      {
+        "city": "Meerut",
+        "day": "2026-09-25",
+        "all_stations": 17.0,
+        "without_flagged": 9.8,
+        "change_pct": -42.3,
+        "stations": 4,
+        "flagged": 1
+      },
+      {
+        "city": "Navi Mumbai",
+        "day": "2026-09-25",
+        "all_stations": 19.0,
+        "without_flagged": 27.1,
+        "change_pct": 42.2,
+        "stations": 5,
+        "flagged": 2
+      },
+      {
+        "city": "Indore",
+        "day": "2026-08-01",
+        "all_stations": 5.9,
+        "without_flagged": 8.1,
+        "change_pct": 37.0,
+        "stations": 5,
+        "flagged": 2
+      },
+      {
+        "city": "Patna",
+        "day": "2026-11-30",
+        "all_stations": 58.7,
+        "without_flagged": 80.2,
+        "change_pct": 36.5,
+        "stations": 6,
+        "flagged": 2
+      },
+      {
+        "city": "Ahmedabad",
+        "day": "2026-07-07",
+        "all_stations": 19.2,
+        "without_flagged": 26.0,
+        "change_pct": 35.4,
+        "stations": 8,
+        "flagged": 3
+      },
+      {
+        "city": "Ghaziabad",
+        "day": "2026-09-20",
+        "all_stations": 53.0,
+        "without_flagged": 71.3,
+        "change_pct": 34.6,
+        "stations": 6,
+        "flagged": 2
+      },
+      {
+        "city": "Pimpri-Chinchwad",
+        "day": "2026-01-11",
+        "all_stations": 61.0,
+        "without_flagged": 79.6,
+        "change_pct": 30.5,
+        "stations": 4,
+        "flagged": 1
+      }
+    ]
+  }
+}
