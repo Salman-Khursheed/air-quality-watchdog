@@ -1,5 +1,5 @@
 # Context: Air Quality Sensor Watchdog
-Last updated: 2026-12-22 14:00 IST | Current phase: 5 | Status: code and data are published; the app is not on Streamlit yet
+Last updated: 2026-12-22 14:00 IST | Current phase: 6 | Status: online; waiting for the first scheduled refresh
 
 ## 1. What this is
 **Problem:** India's public air-quality stations sometimes report readings that cannot be trusted, and nobody marks which ones.
@@ -9,9 +9,25 @@ Last updated: 2026-12-22 14:00 IST | Current phase: 5 | Status: code and data ar
 **Non-goals:** forecasting AQI, health advice, other gases, email or SMS alerts, user accounts.
 
 ## 2. Where things stand
-- Done: Tasks 0 to 15 and 17 of `docs/PLAN.md` (data, detector, evaluation, app, refresh, workflows, documents).
-- In progress: Task 16. Done: public repository, tests on Ubuntu and Windows, first refresh, release `app-data`; the app was run from a fresh clone on the published data, all five pages without errors. Open: the Streamlit deployment, which needs the owner's sign-in.
-- Next exact step: the owner deploys with the steps in `docs/DEPLOY.md`. Then put the app's address in README and section 10, test every page there in a private window and at phone size, confirm that a scheduled refresh (not started by hand) has succeeded, finish Task 18, tag `v1.0.0`.
+- Done: Tasks 0 to 17 of `docs/PLAN.md`. The app is online at https://air-quality-watchdog.streamlit.app.
+- In progress: Task 18. Everything in it is done except the tag, which waits for the first scheduled refresh.
+- Next exact step: after 2026-12-23 08:47 IST run `gh run list --workflow refresh.yml --event schedule`. If the run succeeded, change its line below to "yes", commit, then `git tag v1.0.0` and `git push origin v1.0.0`. If it failed, see "Common failures" in `docs/DEPLOY.md`.
+
+Finish list, checked on 2026-12-22:
+
+| Requirement | Result |
+|---|---|
+| Public link works in a private window and on a phone | Yes. All five pages in a clean browser without a sign-in, at 1280 px and at an emulated phone size of 390 px. Not tried on a physical phone |
+| All tests pass on Windows and Ubuntu | Yes, workflow "Tests" |
+| A scheduled refresh has succeeded at least once | **Not yet.** Two runs started by hand succeeded |
+| Results cover time, unseen cities and every fault type, with ranges | Yes, `reports/evaluation.md` |
+| Six methods compared and the choice explained | Yes, `reports/evaluation.md` and section 8 |
+| 30 real alerts reviewed | Yes, `reports/real_alerts_review.csv`, one reviewer |
+| Every page handles missing data | Yes, `tests/test_app.py` |
+| Data sources and licences credited | Yes, README, `DATA_LICENSE.md`, About page |
+| Only the author's name, only where allowed; nothing forbidden in files or history | Yes. Elsewhere it appears only inside the repository's web address |
+| This file lets a newcomer name the next step and run the app | Yes; the run steps were followed in a fresh clone |
+| Nothing left for later | Only the scheduled refresh and the tag |
 
 ## 3. How to run it
 ```powershell
@@ -76,6 +92,7 @@ From `reports/metrics.json`, made on 2026-12-22 by `python -m aqwatch evaluate -
 - False alarms: low 4.7%, high 6.0% at the 5% limit; 0.9% and 1.4% at the 1% limit.
 - 30 strongest real alerts (`reports/real_alerts_review.csv`): 12 clear faults, 9 possible, 9 look real. One reviewer's judgement.
 - Embassy monitors: daily correlation 0.81 to 0.99, estimate lower than the monitor in all five cities.
+- Public app: opens in 7 to 10 s in a new browser, page changes 0.4 to 1.1 s.
 - App on this machine with the full data: first load 3.7 s, page changes up to 1.5 s, 364 MB of memory at most.
 
 ## 8. Decisions
@@ -108,7 +125,7 @@ From `reports/metrics.json`, made on 2026-12-22 by `python -m aqwatch evaluate -
 - Greater Noida is not in the test results: none of its stations has readings from the build period.
 
 ## 10. Deployment
-Repository: https://github.com/Salman-Khursheed/air-quality-watchdog (public). Data: its release `app-data`. Refresh: daily at 03:17 UTC; run by hand twice on 2026-12-22, both succeeded; no scheduled run yet. App: Streamlit Community Cloud, not deployed yet. No secrets are needed. Steps, going back and repairs: `docs/DEPLOY.md`.
+Repository: https://github.com/Salman-Khursheed/air-quality-watchdog (public). Data: its release `app-data`. Refresh: daily at 03:17 UTC; run by hand twice on 2026-12-22, both succeeded; no scheduled run yet. App: https://air-quality-watchdog.streamlit.app, Streamlit Community Cloud, Python 3.12, deployed 2026-12-22, updates on every push to `main`. No secrets are needed. Steps, going back and repairs: `docs/DEPLOY.md`.
 
 ## 11. Working rules
 - The author's name appears only in LICENSE, README, CITATION.cff, the About page and git. Credit data sources always, and no tools.
@@ -119,7 +136,7 @@ Repository: https://github.com/Salman-Khursheed/air-quality-watchdog (public). D
 - Not health advice and not an official source.
 
 ## 12. Change log
-- 2026-12-22: repository and app data published.
+- 2026-12-22: repository, app data and app published.
 - 2026-12-22: web app, daily refresh, workflows and documents.
 - 2026-12-22: six methods compared, test period scored once, 30 real alerts reviewed.
 - 2026-12-22: project started; data layer and detector built.

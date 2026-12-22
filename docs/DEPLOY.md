@@ -7,7 +7,7 @@
 | Code | the GitHub repository, branch `main` |
 | Data the app reads | release `app-data` of the same repository: five `.parquet` files and `status.json` |
 | Daily refresh | `.github/workflows/refresh.yml` |
-| App | Streamlit Community Cloud |
+| App | Streamlit Community Cloud, [air-quality-watchdog.streamlit.app](https://air-quality-watchdog.streamlit.app) |
 
 No secret is needed anywhere. The refresh uses the token that GitHub gives each run.
 
@@ -16,7 +16,7 @@ No secret is needed anywhere. The refresh uses the token that GitHub gives each 
 1. Open [share.streamlit.io](https://share.streamlit.io) and choose **Continue with GitHub**.
 2. Choose **Create app**, then **Deploy a public app from GitHub**.
 3. Fill in: repository `Salman-Khursheed/air-quality-watchdog`, branch `main`, main file
-   `streamlit_app.py`.
+   `streamlit_app.py`, app URL `air-quality-watchdog`.
 4. Open **Advanced settings** and choose Python **3.12**. Leave the secrets empty.
 5. Choose **Deploy**. The first start takes a few minutes.
 

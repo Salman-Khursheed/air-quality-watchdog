@@ -2,6 +2,8 @@
 
 Finds air-quality stations in India whose readings need checking, and says why.
 
+**Open the app: [air-quality-watchdog.streamlit.app](https://air-quality-watchdog.streamlit.app)**
+
 ![The overview page](docs/images/overview.png)
 
 ## The problem

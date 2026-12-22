@@ -279,9 +279,9 @@ Compare:
 
 #### Task 16. Publish
 - [x] Create the public repo `air-quality-watchdog`, push, and check that the git history holds no secrets.
-- [ ] Deploy on Streamlit Community Cloud (free; entry point `streamlit_app.py`, Python 3.12).
+- [x] Deploy on Streamlit Community Cloud (free; entry point `streamlit_app.py`, Python 3.12).
 - [x] Apps there sleep after 12 hours without visitors, and a visitor can wake them with one click. Say this in the README.
-- [ ] Open the public URL in a private window. Test every page, the refresh job, and a phone-size screen. Record the URL in `context.md` and the README.
+- [x] Open the public URL in a private window. Test every page, the refresh job, and a phone-size screen. Record the URL in `context.md` and the README.
 
 ### Phase 6: Make it presentable
 
@@ -292,9 +292,9 @@ Compare:
 - [x] `docs/DEPLOY.md`: deploy, refresh, roll back, and fix common failures.
 
 #### Task 18. Final check
-- [ ] Clone into a new folder and follow the README exactly. Fix anything that doesn't work.
-- [ ] Search the repo for leftovers and dead links. There must be none.
-- [ ] Confirm that every number shown matches `reports/`.
+- [x] Clone into a new folder and follow the README exactly. Fix anything that doesn't work.
+- [x] Search the repo for leftovers and dead links. There must be none.
+- [x] Confirm that every number shown matches `reports/`.
 - [ ] Tag `v1.0.0`.
 
 ## 4. Likely problems, and what should happen
