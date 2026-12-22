@@ -278,9 +278,9 @@ Compare:
 - [x] `tests.yml` runs ruff and pytest on each push, on Ubuntu and Windows.
 
 #### Task 16. Publish
-- [ ] Create the public repo `air-quality-watchdog`, push, and check that the git history holds no secrets.
+- [x] Create the public repo `air-quality-watchdog`, push, and check that the git history holds no secrets.
 - [ ] Deploy on Streamlit Community Cloud (free; entry point `streamlit_app.py`, Python 3.12).
-- [ ] Apps there sleep after 12 hours without visitors, and a visitor can wake them with one click. Say this in the README.
+- [x] Apps there sleep after 12 hours without visitors, and a visitor can wake them with one click. Say this in the README.
 - [ ] Open the public URL in a private window. Test every page, the refresh job, and a phone-size screen. Record the URL in `context.md` and the README.
 
 ### Phase 6: Make it presentable
