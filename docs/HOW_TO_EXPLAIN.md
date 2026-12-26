@@ -55,8 +55,10 @@ The median copes with a few broken neighbours. If more than half of a city's sta
 shows a warning for the city and judges none of them.
 
 **5. Why three days?**
-It is a compromise. A shorter window reacts sooner but gives more false alarms. The cost is that faults
-of only one day are often missed.
+It suits the faults the project aims for, of about three days. On validation data (PM2.5) it beat a
+one-day window on three-day faults (AUC 0.89 against 0.86) and on seven-day faults (0.86 against 0.83).
+The cost is that faults of only one day are often missed. A one-day window is much better at those (0.87
+against 0.66), and so has the better average over all three lengths (0.85 against 0.81).
 
 **6. How often is it wrong?**
 At the "needs checking" limit about 5% of ordinary moments were flagged as low and 6% as high. Some of
