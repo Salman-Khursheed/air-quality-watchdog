@@ -23,7 +23,7 @@ No secret is needed anywhere. The refresh uses the token that GitHub gives each 
 A push to `main` updates the app by itself. After a change in `aqwatch/` the running app can keep the old
 code in memory: open the app from [share.streamlit.io](https://share.streamlit.io), then **Manage app**,
 **Reboot app**. It also loads the new code when it wakes from sleep.
- After 12 hours without visitors the app goes to sleep, and
+After 12 hours without visitors the app goes to sleep, and
 any visitor can wake it with one click.
 
 ## Refresh the data

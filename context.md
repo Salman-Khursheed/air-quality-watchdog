@@ -92,7 +92,7 @@ From `reports/metrics.json`, made on 2026-12-22 by `python -m aqwatch evaluate -
 - False alarms: low 4.7%, high 6.0% at the 5% limit; 0.9% and 1.4% at the 1% limit.
 - 30 strongest real alerts (`reports/real_alerts_review.csv`): 12 clear faults, 9 possible, 9 look real. One reviewer's judgement.
 - Embassy monitors: daily correlation 0.81 to 0.99, estimate lower than the monitor in all five cities.
-- Public app: opens in 7 to 10 s in a new browser, page changes 0.4 to 1.1 s.
+- Public app: opens in 7 to 12 s in a new browser, page changes 0.4 to 1.1 s.
 - App on this machine with the full data: first load 3.7 s, page changes up to 1.5 s, 364 MB of memory at most.
 
 ## 8. Decisions
