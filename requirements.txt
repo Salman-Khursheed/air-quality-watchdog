@@ -1,3 +1,4 @@
+# What the app and the refresh need. requirements-dev.txt adds the rest.
 numpy==2.5.5
 pandas==3.1.2
 plotly==7.2.0

@@ -20,7 +20,10 @@ No secret is needed anywhere. The refresh uses the token that GitHub gives each 
 4. Open **Advanced settings** and choose Python **3.12**. Leave the secrets empty.
 5. Choose **Deploy**. The first start takes a few minutes.
 
-A push to `main` updates the app by itself. After 12 hours without visitors the app goes to sleep, and
+A push to `main` updates the app by itself. After a change in `aqwatch/` the running app can keep the old
+code in memory: open the app from [share.streamlit.io](https://share.streamlit.io), then **Manage app**,
+**Reboot app**. It also loads the new code when it wakes from sleep.
+ After 12 hours without visitors the app goes to sleep, and
 any visitor can wake it with one click.
 
 ## Refresh the data
