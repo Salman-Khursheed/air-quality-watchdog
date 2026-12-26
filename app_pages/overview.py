@@ -1,4 +1,4 @@
-"""Overview: which stations need checking today."""
+"""Overview: which stations need checking."""
 
 import plotly.graph_objects as go
 import streamlit as st
@@ -24,7 +24,7 @@ state = stations[f"status_{pollutant}"]
 
 st.caption(
     f"{ui.NAMES[pollutant]}, data up to {ui.when(data.status['data_up_to'])}. "
-    "Updated about once a day, a few days behind."
+    "The source is checked once a day for newer readings."
 )
 with st.container(horizontal=True):
     for status, (label, icon, colour, _, meaning) in ui.STATUSES.items():

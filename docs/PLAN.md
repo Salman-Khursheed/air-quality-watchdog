@@ -295,7 +295,7 @@ Compare:
 - [x] Clone into a new folder and follow the README exactly. Fix anything that doesn't work.
 - [x] Search the repo for leftovers and dead links. There must be none.
 - [x] Confirm that every number shown matches `reports/`.
-- [ ] Tag `v1.0.0`.
+- [x] Tag `v1.0.0`.
 
 ## 4. Likely problems, and what should happen
 

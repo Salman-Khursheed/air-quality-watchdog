@@ -13,6 +13,7 @@ ACCENT, SECOND, CONTEXT = "#008573", "#C2571A", "#C3CACB"
 INK, MUTED, GRID, SURFACE = "#1D2A2E", "#5D6B70", "#E3E7E6", "#FBFBF9"
 FONT = "Source Sans, sans-serif"
 NAMES = {"pm25": "PM2.5", "pm10": "PM10"}
+OLD_DAYS = 7  # readings older than this get a notice
 REPO = "https://github.com/Salman-Khursheed/air-quality-watchdog"
 STATUSES = {  # most serious first: words, icon, badge colour, map colour, meaning
     "PROBABLY FAULTY": ("Probably faulty", ":material/error:", "red", "#C4362B",
@@ -108,6 +109,14 @@ def begin(title: str, lead: str) -> store.AppData:
         st.info("There are no readings to show at the moment. Please try again later.",
                 icon=":material/hourglass_empty:")  # fmt: skip
         st.stop()
+    end = pd.Timestamp(data.status["data_up_to"])
+    age = (pd.Timestamp.now(tz=end.tz) - end).days
+    if age > OLD_DAYS and not data.problem:
+        st.info(
+            f"These readings end on {when(end)} and are {age} days old. The source has not "
+            "published newer readings. Everything here describes that date, not today.",
+            icon=":material/history:",
+        )
     return data
 
 

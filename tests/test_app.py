@@ -130,3 +130,15 @@ def test_wording_never_suggests_live_data_or_tampering(working):
     assert "not health advice" in shown and "not an official source" in shown
     assert "Made by " in shown and "zenodo.24869180" in shown and "CPCB" in shown
     assert isinstance(pd.Timestamp(store.load_published().status["data_up_to"]), pd.Timestamp)
+
+
+@pytest.mark.parametrize("days, told", [(3, False), (40, True)])
+def test_old_readings_are_pointed_out(working, monkeypatch, days, told):
+    real = store.load_published()
+    end = pd.Timestamp.now(tz="Asia/Kolkata") - pd.Timedelta(days=days)
+    dated = store.AppData(real.stations, real.recent, real.alerts,
+                          real.status | {"data_up_to": end.isoformat()})  # fmt: skip
+    monkeypatch.setattr(store, "load_published", lambda: dated)
+    shown = " ".join(i.value for i in open_page("overview").info)
+    assert ("has not published newer readings" in shown) == told
+    assert ("40 days old" in shown) == told

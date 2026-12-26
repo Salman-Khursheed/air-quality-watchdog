@@ -25,7 +25,9 @@ any visitor can wake it with one click.
 
 ## Refresh the data
 
-It runs every day at 03:17 UTC. To run it by hand:
+It is scheduled every day at 03:17 UTC. GitHub often starts it hours later. Most runs end with "The source
+has not changed", because the source publishes at irregular times: its recent file changed in January and
+then in December 2026. To run it by hand:
 
 ```powershell
 gh workflow run refresh.yml
@@ -65,5 +67,5 @@ gh release upload app-data (Get-ChildItem old\*.parquet).FullName old\status.jso
 | "Only N stations report, down from M" | many stations are missing from the source | look at the source; if it is right, run with `from_history=true` |
 | "The new data ends at ..., before the old data" | the source went back in time | wait for the next update |
 | The app shows a small built-in sample | the release cannot be read | check that the release `app-data` has all six files; the app tries again after five minutes |
-| The date in the app is old | the source is late, or the refresh failed | look at the latest run of "Refresh data" |
-| The schedule stopped | GitHub pauses schedules in repositories without activity for 60 days | choose **Enable workflow** on the Actions page |
+| The date in the app is old | the source has published nothing newer, or the refresh failed | look at the latest run of "Refresh data" |
+| The schedule stopped | GitHub pauses schedules in repositories without activity for 60 days, which happens when the source is quiet for long | choose **Enable workflow** on the Actions page |

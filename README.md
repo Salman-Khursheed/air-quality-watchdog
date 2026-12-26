@@ -28,8 +28,8 @@ flowchart LR
 A roadside station always reads higher than one in a park, so being different is not the problem. A
 **change** in the difference is. On Diwali every station rises together and the gap hardly moves.
 
-It covers PM2.5 and PM10 in 22 cities, and is updated about once a day. The source is usually a few days
-behind. The full method, with a worked example, is in [docs/METHOD.md](docs/METHOD.md).
+It covers PM2.5 and PM10 in 22 cities. The source is checked once a day, but it publishes new readings at
+irregular times, sometimes months apart; the app shows the date of its readings. The full method, with a worked example, is in [docs/METHOD.md](docs/METHOD.md).
 
 ## How well it works
 

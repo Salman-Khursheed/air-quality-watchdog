@@ -1,5 +1,5 @@
 # Context: Air Quality Sensor Watchdog
-Last updated: 2026-12-22 14:00 IST | Current phase: 6 | Status: online; waiting for the first scheduled refresh
+Last updated: 2026-12-26 11:30 IST | Current phase: 6 | Status: finished, version 1.0.0
 
 ## 1. What this is
 **Problem:** India's public air-quality stations sometimes report readings that cannot be trusted, and nobody marks which ones.
@@ -9,17 +9,17 @@ Last updated: 2026-12-22 14:00 IST | Current phase: 6 | Status: online; waiting 
 **Non-goals:** forecasting AQI, health advice, other gases, email or SMS alerts, user accounts.
 
 ## 2. Where things stand
-- Done: Tasks 0 to 17 of `docs/PLAN.md`. The app is online at https://air-quality-watchdog.streamlit.app.
-- In progress: Task 18. Everything in it is done except the tag, which waits for the first scheduled refresh.
-- Next exact step: after 2026-12-23 08:47 IST run `gh run list --workflow refresh.yml --event schedule`. If the run succeeded, change its line below to "yes", commit, then `git tag v1.0.0` and `git push origin v1.0.0`. If it failed, see "Common failures" in `docs/DEPLOY.md`.
+- Done: all tasks of `docs/PLAN.md`, 0 to 18. The app is online at https://air-quality-watchdog.streamlit.app. Version `v1.0.0`.
+- In progress: nothing.
+- Next exact step: none is needed. If the schedule was paused, enable it with `gh workflow enable refresh.yml`.
 
-Finish list, checked on 2026-12-22:
+Finish list, checked on 2026-12-26:
 
 | Requirement | Result |
 |---|---|
 | Public link works in a private window and on a phone | Yes. All five pages in a clean browser without a sign-in, at 1280 px and at an emulated phone size of 390 px. Not tried on a physical phone |
 | All tests pass on Windows and Ubuntu | Yes, workflow "Tests" |
-| A scheduled refresh has succeeded at least once | **Not yet.** Two runs started by hand succeeded |
+| A scheduled refresh has succeeded at least once | Yes, on 23, 24 and 25 December 2026. Each found the source unchanged and stopped, as it should. The two runs by hand on 22 December covered the publishing step (first run) and the early stop (second run) |
 | Results cover time, unseen cities and every fault type, with ranges | Yes, `reports/evaluation.md` |
 | Six methods compared and the choice explained | Yes, `reports/evaluation.md` and section 8 |
 | 30 real alerts reviewed | Yes, `reports/real_alerts_review.csv`, one reviewer |
@@ -27,7 +27,7 @@ Finish list, checked on 2026-12-22:
 | Data sources and licences credited | Yes, README, `DATA_LICENSE.md`, About page |
 | Only the author's name, only where allowed; nothing forbidden in files or history | Yes. Elsewhere it appears only inside the repository's web address |
 | This file lets a newcomer name the next step and run the app | Yes; the run steps were followed in a fresh clone |
-| Nothing left for later | Only the scheduled refresh and the tag |
+| Nothing left for later | Yes |
 
 ## 3. How to run it
 ```powershell
@@ -70,7 +70,7 @@ The whole pipeline, in order. Only the first five are needed for the app:
 - `.github/workflows/`: `tests.yml` (Ubuntu and Windows), `refresh.yml` (daily).
 
 ## 5. Data
-- **Readings:** `Vonter/india-cpcb-aqi` (ODbL 1.0), originally CPCB. Hourly history 1.16 GB, 42.8 million rows, last day 2026-12-16. Recent file 17 MB, 15-minute readings for 7 days, 589 stations, about 5 days behind.
+- **Readings:** `Vonter/india-cpcb-aqi` (ODbL 1.0), originally CPCB. Hourly history 1.16 GB, 42.8 million rows, last day 2026-12-16. Recent file 17 MB, 15-minute readings for 7 days, 589 stations. It is not updated daily: in 2026 it changed on 7 January and 18 December.
 - **Coordinates and embassy monitors:** India Air Quality Database, XKDR Forum (CC BY 4.0), fetched 2026-12-22 with the public demo key shown on their site.
 - **Time rule:** the source labels Indian time as UTC. Swap the label for Asia/Kolkata, never convert.
 - **Hour rule:** a stamp is the start of the hour. Averages of the 15-minute file match the history exactly.
@@ -117,6 +117,7 @@ From `reports/metrics.json`, made on 2026-12-22 by `python -m aqwatch evaluate -
 | 2026-12-22 | "Try it" offers only stations that are OK, and says when one was already near the limit | Otherwise the added fault gets credit for an old one | Offering all stations |
 
 ## 9. Known issues and limits
+- The source publishes at irregular times, months apart. The app says so when its readings are over 7 days old. GitHub pauses the schedule after 60 days without a commit; enable it again on the Actions page.
 - Nobody has marked which past readings were faulty, so the true false-alarm rate is unknown.
 - Small faults and faults of a day or less are often missed.
 - When a station recovers from a long fault, its return to normal can be flagged too. A station that changed twice can show a LOW and a HIGH alert together; the app explains this.
@@ -125,7 +126,7 @@ From `reports/metrics.json`, made on 2026-12-22 by `python -m aqwatch evaluate -
 - Greater Noida is not in the test results: none of its stations has readings from the build period.
 
 ## 10. Deployment
-Repository: https://github.com/Salman-Khursheed/air-quality-watchdog (public). Data: its release `app-data`. Refresh: daily at 03:17 UTC; run by hand twice on 2026-12-22, both succeeded; no scheduled run yet. App: https://air-quality-watchdog.streamlit.app, Streamlit Community Cloud, Python 3.12, deployed 2026-12-22, updates on every push to `main`. No secrets are needed. Steps, going back and repairs: `docs/DEPLOY.md`.
+Repository: https://github.com/Salman-Khursheed/air-quality-watchdog (public). Data: its release `app-data`. Refresh: daily at 03:17 UTC; GitHub starts it about 7 hours late; the first three scheduled runs succeeded. App: https://air-quality-watchdog.streamlit.app, Streamlit Community Cloud, Python 3.12, deployed 2026-12-22, updates on every push to `main`. No secrets are needed. Steps, going back and repairs: `docs/DEPLOY.md`.
 
 ## 11. Working rules
 - The author's name appears only in LICENSE, README, CITATION.cff, the About page and git. Credit data sources always, and no tools.
@@ -136,6 +137,7 @@ Repository: https://github.com/Salman-Khursheed/air-quality-watchdog (public). D
 - Not health advice and not an official source.
 
 ## 12. Change log
+- 2026-12-26: first scheduled refreshes confirmed. The app and documents no longer say the data is updated daily, and old readings get a notice.
 - 2026-12-22: repository, app data and app published.
 - 2026-12-22: web app, daily refresh, workflows and documents.
 - 2026-12-22: six methods compared, test period scored once, 30 real alerts reviewed.

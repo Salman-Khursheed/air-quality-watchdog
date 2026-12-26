@@ -78,7 +78,8 @@ st.markdown(f"""
 - **A high reading may be real pollution nearby,** so it is never called more than "needs checking".
 - **Nobody has marked which past readings were wrong,** so the true false alarm rate is unknown.
 - **It needs neighbours.** Cities with fewer than five stations are not covered.
-- **It is not up to the minute.** The source is usually a few days behind.
+- **Readings can be weeks or months old.** The source is checked daily, but it publishes at
+  irregular times. When its readings are over a week old, every page says so.
 - When a station recovers from a long fault, its return to normal can be flagged too.
 """)
 
